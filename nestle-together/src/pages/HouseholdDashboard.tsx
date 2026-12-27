@@ -63,7 +63,8 @@ export default function HouseholdDashboard() {
     );
   }
 
-  if (!household) return <Navigate to="/" replace />;
+  // Back to the start page, which must not send us straight back here (it opens a joined household).
+  if (!household) return <Navigate to="/" replace state={{ stay: true }} />;
 
   const openCompleteDialog = (choreOrId: Chore | string) => {
     if (typeof choreOrId === 'string') {
