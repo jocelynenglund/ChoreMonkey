@@ -1,4 +1,4 @@
-import { Link, Navigate } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import { Users, Sparkles, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useHouseholdStore } from '@/stores/householdStore';
@@ -6,7 +6,8 @@ import { useHouseholdStore } from '@/stores/householdStore';
 const Index = () => {
   // The installed app always opens here: a device that already joined goes straight to its household.
   const { isAuthenticated, currentHouseholdId } = useHouseholdStore();
-  if (isAuthenticated && currentHouseholdId) return <Navigate to={`/household/${currentHouseholdId}`} replace />;
+  const stay = (useLocation().state as { stay?: boolean } | null)?.stay;
+  if (isAuthenticated && currentHouseholdId && !stay) return <Navigate to={`/household/${currentHouseholdId}`} replace />;
 
   return (
     <div className="min-h-screen flex flex-col">
