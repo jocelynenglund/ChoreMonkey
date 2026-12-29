@@ -7,24 +7,39 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import se.itsybit.choremonkey.home.core.ApiActivity
 import se.itsybit.choremonkey.home.core.ApiException
+import se.itsybit.choremonkey.home.core.ApiMember
+import se.itsybit.choremonkey.home.core.ApiPayPeriod
 import se.itsybit.choremonkey.home.core.ChoreService
+import se.itsybit.choremonkey.home.core.FamilyService
 import se.itsybit.choremonkey.home.core.MyChores
+import se.itsybit.choremonkey.home.core.PayService
 import se.itsybit.choremonkey.home.core.Session
 
 /** The ChoreMonkey API, the same endpoints the web app uses. */
-class HttpApi(private val baseUrl: String) : ChoreService {
+class HttpApi(private val baseUrl: String) : ChoreService, FamilyService, PayService {
     private val json = Json { ignoreUnknownKeys = true }
 
-    @Serializable private data class Member(val memberId: String, val nickname: String)
-    @Serializable private data class Members(val members: List<Member>)
+    @Serializable private data class Members(val members: List<ApiMember>)
+    @Serializable private data class Activities(val activities: List<ApiActivity>)
 
     override suspend fun myChores(session: Session): MyChores =
         json.decodeFromString(request("households/${session.householdId}/my-chores?memberId=${session.memberId}"))
 
     override suspend fun memberName(session: Session): String? =
-        json.decodeFromString<Members>(request("households/${session.householdId}/members"))
-            .members.firstOrNull { it.memberId == session.memberId }?.nickname
+        members(session.householdId).firstOrNull { it.memberId == session.memberId }?.nickname
+
+    override suspend fun members(householdId: String): List<ApiMember> =
+        json.decodeFromString<Members>(request("households/$householdId/members")).members
+
+    override suspend fun activity(householdId: String): List<ApiActivity> =
+        json.decodeFromString<Activities>(request("households/$householdId/activity")).activities
+
+    override suspend fun currentPay(householdId: String, memberId: String?): ApiPayPeriod {
+        val of = if (memberId == null) "" else "?memberId=$memberId"
+        return json.decodeFromString(request("households/$householdId/salary/current$of"))
+    }
 
     override suspend fun complete(session: Session, choreId: String) {
         // Ids come from the API, but one that is not an id must not end up in a path.

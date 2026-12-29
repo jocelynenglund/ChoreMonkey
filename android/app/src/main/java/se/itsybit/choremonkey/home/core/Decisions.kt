@@ -7,9 +7,13 @@ const val GIVE_UP_MS = 10 * 60_000L
 const val KEEP_ORDER_MS = 60_000L
 
 object Decisions {
-    /** Another child, or nobody: nothing of the previous one is kept. */
-    fun sessionChanged(state: WidgetState, session: Session?): WidgetState =
-        if (session == state.session) state else WidgetState(session = session)
+    /** Another member, or nobody: nothing of the previous one is kept. */
+    fun sessionChanged(state: WidgetState, session: Session?): WidgetState = when {
+        session == state.session -> state
+        session != null && session.sameMember(state.session) ->
+            state.copy(session = session, family = state.family.takeIf { session.isAdmin })
+        else -> WidgetState(session = session)
+    }
 
     fun tap(state: WidgetState, choreId: String, now: Long): WidgetState {
         val tappable = state.session != null && state.rows.any { it.choreId == choreId && it.kind == Kind.TODO }

@@ -67,12 +67,12 @@ class ChoreWidget : GlanceAppWidget() {
 }
 
 // The same colours as res/values*/colors.xml, for text and tints.
-private val Ink = ColorProvider(day = Color(0xFF2E1905), night = Color(0xFFFFF3CF))
-private val OnSuccess = ColorProvider(day = Color(0xFFFFFFFF), night = Color(0xFF211405))
-private val OnLate = ColorProvider(day = Color(0xFFFFFFFF), night = Color(0xFF211405))
-private val Alert = ColorProvider(day = Color(0xFFBE2D17), night = Color(0xFFFF8A70))
+internal val Ink = ColorProvider(day = Color(0xFF2E1905), night = Color(0xFFFFF3CF))
+internal val OnSuccess = ColorProvider(day = Color(0xFFFFFFFF), night = Color(0xFF211405))
+internal val OnLate = ColorProvider(day = Color(0xFFFFFFFF), night = Color(0xFF211405))
+internal val Alert = ColorProvider(day = Color(0xFFBE2D17), night = Color(0xFFFF8A70))
 
-private val openApp: Action = actionStartActivity<MainActivity>()
+internal val openApp: Action = actionStartActivity<MainActivity>()
 private val openHousehold: Action =
     actionStartActivity<MainActivity>(actionParametersOf(MainActivity.Open to MainActivity.HOUSEHOLD))
 
@@ -86,7 +86,7 @@ private fun Content(view: WidgetView) {
             is WidgetView.Chores -> ChoreList(view)
             is WidgetView.AllDone -> Big("All done!", heading = true)
             is WidgetView.Nothing -> Column(GlanceModifier.fillMaxSize().clickable(openApp)) {
-                Header(view.name, null)
+                Header(view.name ?: "ChoreMonkey", null)
                 Box(GlanceModifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text("Nothing today", style = style(20, Ink))
                 }
@@ -98,7 +98,7 @@ private fun Content(view: WidgetView) {
 }
 
 @Composable
-private fun Big(text: String, heading: Boolean = false) {
+internal fun Big(text: String, heading: Boolean = false) {
     val context = LocalContext.current
     val size = LocalSize.current
     val monkey = minOf(170f, size.height.value - 110f, size.width.value - 48f).coerceAtLeast(56f)
@@ -122,7 +122,7 @@ private fun Big(text: String, heading: Boolean = false) {
 }
 
 @Composable
-private fun Header(name: String?, toDo: Int?) {
+internal fun Header(title: String, subtitle: String?) {
     val context = LocalContext.current
     Row(
         modifier = GlanceModifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, bottom = 10.dp).clickable(openApp),
@@ -131,13 +131,12 @@ private fun Header(name: String?, toDo: Int?) {
         Image(ImageProvider(R.drawable.ic_monkey), contentDescription = "ChoreMonkey", modifier = GlanceModifier.size(52.dp))
         Spacer(GlanceModifier.width(10.dp))
         Column {
-            val shown = name ?: "ChoreMonkey"
             Image(
-                ImageProvider(headingImage(context, shown, 26f, LocalSize.current.width.value - 102f)),
-                contentDescription = shown,
+                ImageProvider(headingImage(context, title, 26f, LocalSize.current.width.value - 102f)),
+                contentDescription = title,
                 colorFilter = ColorFilter.tint(Ink),
             )
-            if (toDo != null) Text("$toDo to do", style = style(15, Ink))
+            if (subtitle != null) Text(subtitle, style = style(15, Ink))
         }
     }
 }
@@ -145,7 +144,7 @@ private fun Header(name: String?, toDo: Int?) {
 @Composable
 private fun ChoreList(view: WidgetView.Chores) {
     Column(GlanceModifier.fillMaxSize()) {
-        Header(view.name, view.toDo)
+        Header(view.name ?: "ChoreMonkey", "${view.toDo} to do")
         LazyColumn(GlanceModifier.fillMaxWidth().defaultWeight()) {
             items(view.rows, itemId = { it.key.hashCode().toLong() }) { row ->
                 Column(GlanceModifier.fillMaxWidth().padding(bottom = 8.dp)) { Chore(row) }
@@ -209,10 +208,10 @@ private fun Chore(row: RowView) {
     }
 }
 
-private fun style(size: Int, color: androidx.glance.unit.ColorProvider, align: TextAlign = TextAlign.Start) =
+internal fun style(size: Int, color: androidx.glance.unit.ColorProvider, align: TextAlign = TextAlign.Start) =
     TextStyle(color = color, fontSize = size.sp, fontWeight = FontWeight.Bold, textAlign = align)
 
-private fun words(problem: Problem): String = when (problem) {
+internal fun words(problem: Problem): String = when (problem) {
     Problem.NO_INTERNET -> "No internet, try again"
     Problem.FAILED -> "Didn't work, try again"
     Problem.SIGN_IN -> "Open ChoreMonkey to sign in"

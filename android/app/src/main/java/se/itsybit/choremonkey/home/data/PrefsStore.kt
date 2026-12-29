@@ -29,6 +29,13 @@ class PrefsStore(context: Context) : StateStore {
         return next
     }
 
+    /** Set while pay may be on the home screen. */
+    var payUp: Boolean
+        get() = prefs.getBoolean(PAY_UP, false)
+        set(value) {
+            prefs.edit().putBoolean(PAY_UP, value).commit()
+        }
+
     var family: String?
         get() = prefs.getString(FAMILY, null)
         set(value) {
@@ -53,5 +60,6 @@ class PrefsStore(context: Context) : StateStore {
     private companion object {
         const val STATE = "state"
         const val FAMILY = "family"
+        const val PAY_UP = "pay_up"
     }
 }

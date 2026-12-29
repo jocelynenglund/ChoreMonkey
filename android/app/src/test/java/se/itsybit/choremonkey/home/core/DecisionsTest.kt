@@ -1,5 +1,6 @@
 package se.itsybit.choremonkey.home.core
 
+import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -161,6 +162,19 @@ class DecisionsTest {
         assertEquals(WidgetState(), Decisions.sessionChanged(tapped, null))
         assertEquals(WidgetState(session = Fixtures.bo), Decisions.sessionChanged(tapped, Fixtures.bo))
         assertEquals(tapped, Decisions.sessionChanged(tapped, juno))
+    }
+
+    @Test fun `learning that the member is a parent keeps everything`() {
+        val tapped = Decisions.tap(loaded(), "cat", NOW)
+        val parent = juno.copy(isAdmin = true)
+        assertEquals(tapped.copy(session = parent), Decisions.sessionChanged(tapped, parent))
+    }
+
+    @Test fun `what version 1_1 saved still loads`() {
+        val saved = """{"session":{"householdId":"${juno.householdId}","memberId":"${juno.memberId}"},"name":"Juno"}"""
+        val state = Json.decodeFromString<WidgetState>(saved)
+        assertEquals(WidgetState(session = juno, name = "Juno"), state)
+        assertEquals(false, state.session?.isAdmin)
     }
 
     @Test fun `a member the household no longer has is asked to sign in`() {

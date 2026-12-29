@@ -20,13 +20,19 @@ The household and the names in the picture are invented.
 
 ## Android app
 
-A small app for children's phones, in [`android/`](android/): the site in a window, and a home-screen widget with today's chores. It is not on Google Play. You build it yourself and sideload it. See [Build the Android app](#build-the-android-app).
+A small app for the family's phones, in [`android/`](android/): the site in a window, and home-screen widgets. The first is for a child, with today's chores. It is not on Google Play. You build it yourself and sideload it. See [Build the Android app](#build-the-android-app).
 
 - Tap a chore to mark it done. Undo is there for five seconds, and nothing is recorded if you use it.
 - Missed chores are shown in red. Tapping one opens the app, where you say whether it was done.
 - Bonus chores are left to the app, since they add money.
 - Without internet the chore stays to do and says so.
 - The widget catches up when you tap, when the app is opened or closed, and about every 30 minutes.
+
+### The Family and Payslip widgets
+
+**Family** is for parents: one box per member with chores (how many are done, "all done", or how many were missed), and the ten latest things done, with the time or day. Nothing is ticked from it; a tap opens the app. It shows for whoever signed in with the parents' PIN. That is only about what to show: the addresses it reads ask for no PIN.
+
+**Payslip** shows nothing but the payday until it is tapped. It then fetches the pay period so far and shows it for 15 seconds; another tap hides it at once. A child sees their own pay only. A parent sees everybody who has pay, and the sum. No amount is saved on the phone. Should Android stop the app while amounts are up, an alarm hides them, usually within half a minute. A force stop cancels that alarm, and then they can stay until the app or the widget is used again.
 
 ## How the allowance works
 
@@ -115,7 +121,7 @@ The API only accepts browser requests from known addresses, so for the site to w
 A release build needs a signing key of your own, given as environment variables or in `android/keystore.properties` (ignored by git): `UPLOAD_KEYSTORE_PATH`, `UPLOAD_KEYSTORE_PASSWORD`, `UPLOAD_KEY_ALIAS`, `UPLOAD_KEY_PASSWORD`.
 
 ```bash
-./gradlew assembleRelease -PversionCode=2 -PversionName=1.1   # app/build/outputs/apk/release/
+./gradlew assembleRelease -PversionCode=3 -PversionName=1.2   # app/build/outputs/apk/release/
 ```
 
 Copy the APK to the phone and open it, or run `adb install -r app-release.apk`. Android asks you to allow installing from that source. To update, build with a higher `versionCode` and the same key; the phone keeps its data. Then hold a finger on the home screen, choose Widgets, and add ChoreMonkey.

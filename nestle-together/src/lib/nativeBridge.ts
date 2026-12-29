@@ -7,6 +7,8 @@ interface Session {
   isAuthenticated: boolean;
   currentHouseholdId: string | null;
   currentMemberId: string | null;
+  /** Whether the parents' PIN was entered. The app uses it to choose what to show. */
+  isAdmin?: boolean;
 }
 
 interface NativeApp {
@@ -28,7 +30,7 @@ export function sessionMessage(state: Session): string {
   const { isAuthenticated, currentHouseholdId: householdId, currentMemberId: memberId } = state;
   return JSON.stringify(
     isAuthenticated && householdId && memberId
-      ? { signedIn: true, householdId, memberId }
+      ? { signedIn: true, householdId, memberId, isAdmin: state.isAdmin === true }
       : { signedIn: false },
   );
 }

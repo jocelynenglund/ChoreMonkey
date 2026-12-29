@@ -26,6 +26,18 @@ class InputTest {
         assertEquals(SessionNews(null), parseSessionMessage("""{"signedIn":false}"""))
     }
 
+    /** Run against version 1.1's parser first: the newer web message must not break the installed app. */
+    @Test fun `a message with more fields than are known is still read`() {
+        val json = """{"signedIn":true,"householdId":"${Fixtures.juno.householdId}","memberId":"${Fixtures.juno.memberId}","isAdmin":false,"later":{"a":1}}"""
+        assertEquals(SessionNews(Fixtures.juno), parseSessionMessage(json))
+    }
+
+    @Test fun `the web app says whether it is a parent, and not saying means no`() {
+        val ids = """"householdId":"${Fixtures.juno.householdId}","memberId":"${Fixtures.juno.memberId}""""
+        assertEquals(SessionNews(Fixtures.juno.copy(isAdmin = true)), parseSessionMessage("""{"signedIn":true,$ids,"isAdmin":true}"""))
+        assertEquals(SessionNews(Fixtures.juno), parseSessionMessage("""{"signedIn":true,$ids}"""))
+    }
+
     @Test fun `other messages are ignored`() {
         assertNull(parseSessionMessage("hello"))
         assertNull(parseSessionMessage("""{"signedIn":true,"householdId":"../x","memberId":"y"}"""))

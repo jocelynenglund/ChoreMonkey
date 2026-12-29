@@ -32,7 +32,7 @@ fun parseSessionMessage(json: String): SessionNews? {
         "true" -> {
             val household = message.text("householdId")?.takeIf { ID.matches(it) } ?: return null
             val member = message.text("memberId")?.takeIf { ID.matches(it) } ?: return null
-            SessionNews(Session(household, member))
+            SessionNews(Session(household, member, isAdmin = message.text("isAdmin") == "true"))
         }
         else -> null
     }

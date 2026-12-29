@@ -13,4 +13,8 @@
     <string name="offline_text">Check the internet and try again.</string>
     <string name="retry">Try again</string>
     <string name="change_family">Change family</string>
+    <string name="family_widget_label">Family</string>
+    <string name="family_widget_description">For parents: how everybody is doing today.</string>
+    <string name="payslip_widget_label">Payslip</string>
+    <string name="payslip_widget_description">Your pay so far. Hidden until you tap.</string>
 </resources>
