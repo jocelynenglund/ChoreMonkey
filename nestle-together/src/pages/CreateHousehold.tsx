@@ -1,3 +1,4 @@
+import { MonkeyMark } from '@/components/MonkeyMark';
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { ArrowLeft, Home, Lock, Check } from 'lucide-react';
@@ -63,7 +64,7 @@ export default function CreateHousehold() {
         {/* Back button */}
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground mb-8 transition-colors"
+          className="inline-flex min-h-11 items-center gap-2 font-bold hover:underline mb-6"
         >
           <ArrowLeft className="w-4 h-4" />
           Back
@@ -79,7 +80,7 @@ export default function CreateHousehold() {
               Name
             </span>
           </div>
-          <div className="flex-1 h-0.5 bg-border mx-2">
+          <div className="flex-1 h-0.5 bg-card mx-2">
             <div
               className="h-full bg-primary transition-all duration-300"
               style={{ width: step > 1 ? '100%' : '0%' }}
@@ -90,7 +91,7 @@ export default function CreateHousehold() {
               className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
                 step === 2
                   ? 'bg-primary text-primary-foreground'
-                  : 'bg-muted text-muted-foreground'
+                  : 'bg-card text-card-foreground'
               }`}
             >
               2
@@ -104,9 +105,7 @@ export default function CreateHousehold() {
         <div className="card-elevated p-8">
           {step === 1 ? (
             <>
-              <div className="w-14 h-14 rounded-2xl gradient-monkey flex items-center justify-center mb-6">
-                <span className="text-2xl">🏠</span>
-              </div>
+              <MonkeyMark className="-ml-2 mb-4 h-20 w-20" />
               <h1 className="text-2xl font-bold mb-2">Create Your Household</h1>
               <p className="text-muted-foreground mb-6">
                 Give your household a name that your family will recognize.
@@ -150,8 +149,8 @@ export default function CreateHousehold() {
             </>
           ) : (
             <>
-              <div className="w-14 h-14 rounded-2xl bg-accent/20 flex items-center justify-center mb-6">
-                <Lock className="w-7 h-7 text-accent" />
+              <div className="w-14 h-14 rounded-2xl bg-highlight text-highlight-foreground flex items-center justify-center mb-6">
+                <Lock className="w-7 h-7" />
               </div>
               <h1 className="text-2xl font-bold mb-2">Set Admin PIN</h1>
               <p className="text-muted-foreground mb-6">
@@ -192,12 +191,12 @@ export default function CreateHousehold() {
 
                 {/* Separate Member PIN option */}
                 <div className="pt-2 border-t">
-                  <label className="flex items-center gap-3 cursor-pointer">
+                  <label className="flex min-h-11 items-center gap-3 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={useSeparateMemberPin}
                       onChange={(e) => setUseSeparateMemberPin(e.target.checked)}
-                      className="w-4 h-4 rounded border-gray-300"
+                      className="w-5 h-5 shrink-0 accent-[hsl(var(--primary))]"
                     />
                     <span className="text-sm">
                       Set a separate PIN for family members

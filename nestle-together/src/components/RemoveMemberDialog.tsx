@@ -64,7 +64,7 @@ export function RemoveMemberDialog({ member, onRemove }: RemoveMemberDialogProps
         <Button
           variant="ghost"
           size="icon"
-          className="h-6 w-6 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+          className="relative h-6 w-6 bg-card text-muted-foreground shadow-card hover:text-destructive hover:bg-destructive-soft after:absolute after:-inset-2.5 after:content-['']"
           title="Remove member"
         >
           <UserMinus className="h-3.5 w-3.5" />

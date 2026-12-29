@@ -73,7 +73,7 @@ describe('SharedWithBarrio', () => {
     renderIt({ isAdmin: false, adminPin: null });
     const rows = await screen.findAllByTestId('lately-row');
     const squares = Array.from(rows[0].querySelectorAll('[data-count]'));
-    expect(squares.map((s) => s.className.match(/bg-\S+/)?.[0])).toEqual(['bg-muted', 'bg-green-200', 'bg-green-400', 'bg-green-600', 'bg-muted']);
+    expect(squares.map((s) => s.className.match(/bg-\S+/)?.[0])).toEqual(['bg-muted', 'bg-success/30', 'bg-success/60', 'bg-success', 'bg-muted']);
     expect(squares[3]).toHaveAttribute('title', 'Ann, 2026-03-04: 3');
   });
 

@@ -138,9 +138,9 @@ export function AddChoreDialog({ onAdd, onSetRates }: AddChoreDialogProps) {
           </div>
 
           {/* Bonus Chore Toggle */}
-          <div className="flex items-center justify-between p-3 rounded-lg bg-amber-50 border border-amber-200">
+          <div className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-muted">
             <div className="flex items-center gap-2">
-              <Star className="w-5 h-5 text-amber-500" />
+              <Star className="w-5 h-5 shrink-0" />
               <div>
                 <Label htmlFor="isOptional" className="text-sm font-medium cursor-pointer">
                   Bonus Chore
@@ -161,7 +161,7 @@ export function AddChoreDialog({ onAdd, onSetRates }: AddChoreDialogProps) {
           {isOptional && (
             <div className="space-y-2">
               <Label htmlFor="bonusRate" className="flex items-center gap-2">
-                <Gift className="w-4 h-4 text-amber-500" />
+                <Gift className="w-4 h-4" />
                 Bonus Earned (kr)
               </Label>
               <Input
@@ -181,9 +181,9 @@ export function AddChoreDialog({ onAdd, onSetRates }: AddChoreDialogProps) {
 
           {/* Salary Required Toggle */}
           {!isOptional && (
-            <div className="flex items-center justify-between p-3 rounded-lg bg-green-50 border border-green-200">
+            <div className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-success-soft text-success-soft-foreground [&_p]:text-success-soft-foreground">
               <div className="flex items-center gap-2">
-                <DollarSign className="w-5 h-5 text-green-600" />
+                <DollarSign className="w-5 h-5 shrink-0" />
                 <div>
                   <Label htmlFor="isRequired" className="text-sm font-medium cursor-pointer">
                     Required for Salary
@@ -243,7 +243,7 @@ export function AddChoreDialog({ onAdd, onSetRates }: AddChoreDialogProps) {
                 {DAYS_OF_WEEK.map((day) => (
                   <label
                     key={day.value}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full border cursor-pointer transition-colors ${
+                    className={`flex items-center gap-1.5 min-h-11 min-w-12 justify-center px-3 rounded-full border border-input font-bold cursor-pointer transition-colors ${
                       selectedDays.includes(day.value)
                         ? 'bg-primary text-primary-foreground border-primary'
                         : 'hover:bg-muted'

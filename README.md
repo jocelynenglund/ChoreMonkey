@@ -1,129 +1,82 @@
-# ChoreMonkey - Household Chore Management
+# ChoreMonkey
 
-Event-sourced household chore management with salary/allowance tracking.
+Chores aren't fun. Payday is.
 
-## Repos
+ChoreMonkey is a web app for household chores and allowance. A family shares a list of chores, ticks them off, and at payday each person gets a salary slip that shows how the month went.
 
-| Component | Repo | Local Path |
-|-----------|------|------------|
-| **Backend + Frontend** | [jocelynenglund/ChoreMonkey](https://github.com/jocelynenglund/ChoreMonkey) (upstream) | `~/ChoreMonkey/` |
-| **Fork** | [itsybit-agent/ChoreMonkey](https://github.com/itsybit-agent/ChoreMonkey) | same |
+<img src="docs/images/dashboard.png" alt="The My Chores screen of an invented household: one overdue chore, three to do and one completed" width="320">
 
-**Git remotes:**
-- `origin` → itsybit-agent/ChoreMonkey (fork)
-- `upstream` → jocelynenglund/ChoreMonkey (canonical)
+The household and the names in the picture are invented.
 
-## Project Structure
+## What it does
 
-```
-ChoreMonkey/
-├── ChoreMonkey.Api/              # .NET Minimal API
-├── ChoreMonkey.Core/             # Business logic
-│   └── Feature/                  # Vertical slices
-│       ├── Chores/               # Chore CRUD, completion, assignment
-│       ├── Household/            # Household management
-│       ├── Members/              # Member profiles, PINs
-│       ├── Salary/               # Allowance system
-│       └── Activity/             # Timeline, team overview
-├── ChoreMonkey.Events/           # Event definitions
-├── ChoreMonkey.IntegrationTests/ # 88 integration tests
-├── nestle-together/              # React frontend
-│   └── src/
-│       ├── features/             # Feature modules
-│       │   ├── admin/            # Admin panel (chores + salary tabs)
-│       │   ├── chores/           # Chore types, API
-│       │   └── salary/           # Allowance components
-│       ├── components/           # Shared UI components
-│       └── pages/                # Page components
-└── data/                         # Local FileEventStore data
-```
+- Chores can be one-time, daily, weekly (any day or set days) or every so many days.
+- A chore can belong to one person, several people or everyone.
+- Required chores that were missed show as overdue. Tap one to record it afterwards, or say you didn't do it.
+- A required chore can be paused, for example over a holiday.
+- Team, Activity and Admin screens, invite links, and a PIN for the household.
+- Installs on a phone as a web app, and follows the device's light or dark setting.
+- A read-only link lets a connected screen show today's chores. It never shows pay or money.
 
-## Deployment
+## How the allowance works
 
-### API (.NET/Azure)
+1. An admin sets each person's base salary and the day of the month that is payday (the 25th unless changed).
+2. A required chore has a deduction. Each time it is missed in a pay period, that amount can come off the salary.
+3. A bonus chore has a rate. Doing it adds that amount.
+4. Doing an ordinary required chore adds no money. It is what the base salary is for.
+5. Each person can have a multiplier for deductions and for bonuses.
+6. An admin closes the period after payday. The amounts are then fixed, never below zero, and each person has a slip that can be printed.
 
-| Environment | URL |
-|-------------|-----|
-| **Production** | https://itsybitsylist-api.azurewebsites.net |
+ChoreMonkey only works the sums out. It does not move any money.
 
-**Health check:** `curl https://itsybitsylist-api.azurewebsites.net/health`
+## How it is built
 
-**Deploy:** Push to `main` → GitHub Actions builds & deploys to Azure
+- `ChoreMonkey.ApiService`: .NET 10 minimal API.
+- `ChoreMonkey.Core`: vertical slices under `Feature/`, one folder per command or view. State is derived from events.
+- `ChoreMonkey.Events`: the events, stored as files.
+- `nestle-together`: the web app (React, TypeScript, Tailwind, shadcn/ui). Live updates use SignalR.
+- `ChoreMonkey.Gwt.Tests`: Given/When/Then specs for the rules, with no host or disk.
+- `ChoreMonkey.IntegrationTests`: tests against the API.
+- `ChoreMonkey.AppHost`: runs the API and web app together with .NET Aspire.
 
-### Frontend (React/Simply.com)
+A push to `main` runs the specs and then deploys the API and the web app. Pull requests run the tests and the browser tests first.
 
-| Environment | URL |
-|-------------|-----|
-| **Production** | http://choremonkey.itsybit.se |
+## Run it
 
-**Deploy:** Push to `main` → GitHub Actions builds & deploys via FTP (requires `FTP_USERNAME` + `FTP_PASSWORD` secrets)
+You need the .NET 10 SDK and Node 22.
 
-## Development
+Some packages the backend uses (`FileEventStore`, `ItsyBIT.Decisions`, `ItsyBIT.EventStore.Testing`) come from the author's GitHub Packages feed, not nuget.org. `nuget.config` reads a token from `GITHUB_TOKEN` (scope `read:packages`). Without access to those packages the .NET projects will not restore. The web app builds and its unit tests run without them.
 
-### Run API locally
+API, on http://localhost:5536:
+
 ```bash
-cd ~/ChoreMonkey
-DOTNET_ROOT=~/.dotnet ~/.dotnet/dotnet run --project ChoreMonkey.Api
+export GITHUB_TOKEN=<your token>
+EVENTSTORE_PATH="$PWD/data" dotnet run --project ChoreMonkey.ApiService
 ```
 
-### Run tests
+Web app, on http://localhost:5173 (the API only accepts requests from known ports, this is one of them):
+
 ```bash
-cd ~/ChoreMonkey
-DOTNET_ROOT=~/.dotnet ~/.dotnet/dotnet test ChoreMonkey.IntegrationTests
+cd nestle-together
+npm ci
+VITE_API_URL=http://localhost:5536 npx vite --port 5173
 ```
 
-### Run frontend locally
+## Test it
+
 ```bash
-cd ~/ChoreMonkey/nestle-together
-npm run dev
+dotnet test ChoreMonkey.Gwt.Tests          # rules
+dotnet test ChoreMonkey.IntegrationTests   # API
+cd nestle-together
+npm test                                   # web unit tests
+npm run lint
+npx playwright install chromium            # once
+npm run test:e2e                           # browser tests, with the API running as above
 ```
 
-## Key Features
+For the browser tests, build and serve the web app the way they expect:
 
-### Chores
-- Daily, weekly, interval, one-time frequencies
-- Multi-assignee with per-member completion tracking
-- Optional (bonus) vs Required chores
-- Overdue detection based on frequency
-
-### Salary/Allowance System
-- Per-member base salary + multiplier
-- Per-chore rates: `deductionRate` (required) or `bonusRate` (optional)
-- Auto-missed detection (>2 days overdue)
-- Period close with payout history
-- Kids see own salary, admins see all
-
-### Events (FileEventStore)
-- `HouseholdCreated`, `MemberJoinedHousehold`
-- `ChoreCreated`, `ChoreAssigned`, `ChoreCompleted`, `ChoreDeleted`
-- `MemberSalarySet`, `ChoreRatesSet`, `PeriodClosed`
-
-## API Endpoints
-
-Base: `https://itsybitsylist-api.azurewebsites.net/api`
-
-### Households
-- `POST /households` - Create household
-- `POST /households/{id}/invite` - Generate invite
-- `POST /households/{id}/join` - Join via invite
-
-### Chores
-- `GET /households/{id}/chores` - List chores (includes rates)
-- `POST /households/{id}/chores` - Add chore
-- `POST /households/{id}/chores/{choreId}/complete` - Mark complete
-- `POST /households/{id}/chores/{choreId}/assign` - Assign members
-- `DELETE /households/{id}/chores/{choreId}` - Delete chore
-
-### Salary
-- `POST /households/{id}/chores/{choreId}/rates` - Set chore rates
-- `POST /households/{id}/members/{memberId}/salary` - Set member salary
-- `GET /households/{id}/salary/current` - Get current period preview
-- `POST /households/{id}/salary/close` - Close period, finalize payouts
-- `GET /households/{id}/salary/history` - Past payouts
-
-## Notes
-
-- Uses FileEventStore (file-based event sourcing)
-- NuGet feed: `https://nuget.pkg.github.com/jocelynenglund/index.json`
-- SignalR disabled (Azure Free tier doesn't support WebSockets)
-- Frontend uses client-generated IDs for idempotency
+```bash
+VITE_API_URL=http://localhost:5536 npm run build
+E2E_BASE_URL=http://localhost:4173 npm run test:e2e
+```

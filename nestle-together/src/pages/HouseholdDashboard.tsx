@@ -7,6 +7,7 @@ import { useHouseholdActions } from '@/hooks/useHouseholdActions';
 import { useHouseholdRealtime } from '@/hooks/useHouseholdRealtime';
 import { ConnectionStatus } from '@/components/ConnectionStatus';
 import { MemberAvatar } from '@/components/MemberAvatar';
+import { MonkeyMark } from '@/components/MonkeyMark';
 import { Button } from '@/components/ui/button';
 import { CompleteChoreDialog } from '@/components/CompleteChoreDialog';
 import { ProfileDialog } from '@/components/ProfileDialog';
@@ -17,9 +18,19 @@ import { SettingsDialog } from '@/components/SettingsDialog';
 import { ChoresTab } from '@/components/tabs/ChoresTab';
 import { TeamTab } from '@/components/tabs/TeamTab';
 import { ActivityTab } from '@/components/tabs/ActivityTab';
+import { cn } from '@/lib/utils';
 import type { Chore } from '@/types/household';
 
 type Tab = 'chores' | 'team' | 'activity';
+
+const navItem = (active: boolean) =>
+  cn(
+    'flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[13px] transition-colors',
+    active ? 'font-extrabold text-foreground' : 'font-semibold text-muted-foreground hover:text-foreground',
+  );
+
+const navPill = (active: boolean) =>
+  cn('grid h-[30px] w-14 place-items-center rounded-full', active && 'bg-highlight text-highlight-foreground');
 
 export default function HouseholdDashboard() {
   const { id } = useParams<{ id: string }>();
@@ -54,9 +65,7 @@ export default function HouseholdDashboard() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="w-12 h-12 rounded-xl gradient-monkey flex items-center justify-center mx-auto mb-4 animate-pulse">
-            <span className="text-2xl">🐵</span>
-          </div>
+          <MonkeyMark className="mx-auto mb-4 h-20 w-20 animate-pulse" />
           <p className="text-muted-foreground">Loading household...</p>
         </div>
       </div>
@@ -85,24 +94,25 @@ export default function HouseholdDashboard() {
   return (
     <div className="min-h-screen pb-20" style={{ paddingBottom: 'calc(5rem + env(safe-area-inset-bottom))' }}>
       {/* Header */}
-      <header className="sticky top-0 z-10 bg-background/80 backdrop-blur-lg border-b border-border">
-        <div className="max-w-3xl mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
+      <header className="sticky top-0 z-10 bg-background">
+        <div className="max-w-3xl mx-auto px-3 py-3">
+          <div className="flex items-center justify-between gap-1">
+            <div className="flex min-w-0 items-center gap-2.5">
               <button
                 onClick={() => setWhatsNewOpen(true)}
-                className="w-10 h-10 rounded-xl gradient-monkey flex items-center justify-center hover:scale-105 transition-transform"
+                className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-card shadow-card dark:bg-highlight hover:scale-105 transition-transform"
                 title="What's New"
+                aria-label="What's New"
               >
-                <span className="text-xl">🐵</span>
+                <MonkeyMark className="h-11 w-11" />
               </button>
-              <div>
-                <h1 className="font-bold text-lg leading-tight">{household.name}</h1>
-                <p className="text-xs text-muted-foreground">
+              <div className="min-w-0">
+                <h1 className="truncate font-extrabold text-xl leading-tight">{household.name}</h1>
+                <p className="flex items-center text-xs font-semibold text-muted-foreground whitespace-nowrap">
                   {members.length} member{members.length !== 1 ? 's' : ''}
                   {household.slug && (
                     <button
-                      className="ml-2 inline-flex items-center gap-1 text-primary hover:underline font-mono"
+                      className="relative ml-2 inline-flex min-w-0 items-center gap-1 hover:underline after:absolute after:-inset-x-1 after:-inset-y-3.5 after:content-['']"
                       title="Copy household link"
                       onClick={() => {
                         navigator.clipboard.writeText(`${window.location.origin}/h/${household.slug}`);
@@ -110,7 +120,7 @@ export default function HouseholdDashboard() {
                         setTimeout(() => setSlugCopied(false), 2000);
                       }}
                     >
-                      /h/{household.slug}
+                      <span className="max-w-[14ch] truncate sm:max-w-none">/h/{household.slug}</span>
                       {slugCopied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                     </button>
                   )}
@@ -118,7 +128,7 @@ export default function HouseholdDashboard() {
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center">
               <ConnectionStatus
                 connectionState={connectionState}
                 onRefresh={refreshData}
@@ -128,7 +138,7 @@ export default function HouseholdDashboard() {
               {currentMember && (
                 <button
                   onClick={() => setProfileOpen(true)}
-                  className="rounded-full hover:ring-2 hover:ring-primary transition-all"
+                  className="grid h-11 w-11 place-items-center rounded-full hover:ring-2 hover:ring-primary transition-all"
                   title="Edit profile"
                   aria-label="Edit profile"
                 >
@@ -144,7 +154,6 @@ export default function HouseholdDashboard() {
                 variant="ghost"
                 size="icon"
                 onClick={logout}
-                className="text-muted-foreground hover:text-foreground"
                 aria-label="Log out"
               >
                 <LogOut className="w-5 h-5" />
@@ -155,7 +164,7 @@ export default function HouseholdDashboard() {
       </header>
 
       {/* Main Content */}
-      <main className="max-w-3xl mx-auto px-4 pt-6">
+      <main className="max-w-3xl mx-auto px-4 pt-3">
         {activeTab === 'chores' && (
           <ChoresTab
             householdId={household.id}
@@ -191,36 +200,44 @@ export default function HouseholdDashboard() {
       </main>
 
       {/* Bottom Tab Bar */}
-      <nav className="fixed bottom-0 left-0 right-0 z-20 bg-background/90 backdrop-blur-lg border-t border-border" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
-        <div className="max-w-3xl mx-auto flex">
+      <nav className="fixed bottom-0 left-0 right-0 z-20 bg-card border-t border-border" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
+        <div className="max-w-3xl mx-auto flex px-1.5 py-1">
           <button
-            className={`flex-1 flex flex-col items-center gap-1 py-3 text-xs transition-colors ${activeTab === 'chores' ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`}
+            className={navItem(activeTab === 'chores')}
             onClick={() => setActiveTab('chores')}
           >
-            <ClipboardList className="w-5 h-5" />
+            <span className={navPill(activeTab === 'chores')}>
+              <ClipboardList className="w-5 h-5" />
+            </span>
             Chores
           </button>
           <button
-            className={`flex-1 flex flex-col items-center gap-1 py-3 text-xs transition-colors ${activeTab === 'team' ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`}
+            className={navItem(activeTab === 'team')}
             onClick={() => setActiveTab('team')}
           >
-            <Users className="w-5 h-5" />
+            <span className={navPill(activeTab === 'team')}>
+              <Users className="w-5 h-5" />
+            </span>
             Team
           </button>
           <button
-            className={`flex-1 flex flex-col items-center gap-1 py-3 text-xs transition-colors ${activeTab === 'activity' ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`}
+            className={navItem(activeTab === 'activity')}
             onClick={() => setActiveTab('activity')}
           >
-            <Clock className="w-5 h-5" />
+            <span className={navPill(activeTab === 'activity')}>
+              <Clock className="w-5 h-5" />
+            </span>
             Activity
           </button>
           <Link
             to={`/household/${id}/admin`}
-            className={`flex-1 flex flex-col items-center gap-1 py-3 text-xs transition-colors ${isAdmin ? 'text-muted-foreground hover:text-foreground' : 'text-muted-foreground/40 pointer-events-none'}`}
+            className={cn(navItem(false), !isAdmin && 'opacity-40 pointer-events-none')}
             aria-disabled={!isAdmin}
             tabIndex={isAdmin ? undefined : -1}
           >
-            <ShieldCheck className="w-5 h-5" />
+            <span className={navPill(false)}>
+              <ShieldCheck className="w-5 h-5" />
+            </span>
             Admin
           </Link>
         </div>

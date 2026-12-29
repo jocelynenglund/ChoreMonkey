@@ -128,7 +128,7 @@ export function ChoreCard({
           chore.completed && !isRecurring && 'opacity-60'
         )}
       >
-        <div className="p-3 sm:p-4 flex items-center gap-2 sm:gap-4">
+        <div className="p-3 sm:p-4 flex flex-wrap items-center gap-2 sm:flex-nowrap sm:gap-4">
           {/* Complete button */}
           {isRecurring ? (
             <Button
@@ -146,10 +146,10 @@ export function ChoreCard({
               onClick={chore.completed ? undefined : onComplete}
               disabled={chore.completed}
               className={cn(
-                'w-7 h-7 rounded-full border-2 flex items-center justify-center transition-all duration-200 flex-shrink-0',
+                'relative after:absolute after:-inset-2 after:content-[\'\'] w-7 h-7 rounded-full border-2 flex items-center justify-center transition-all duration-200 flex-shrink-0',
                 chore.completed
                   ? 'bg-success border-success text-success-foreground cursor-default'
-                  : 'border-muted-foreground/30 hover:border-primary hover:bg-primary/10 cursor-pointer'
+                  : 'border-input hover:border-primary hover:bg-muted cursor-pointer'
               )}
             >
               {chore.completed && <Check className="w-4 h-4" />}
@@ -159,7 +159,7 @@ export function ChoreCard({
           <div className="flex-1 min-w-0">
             <h3
               className={cn(
-                'font-semibold text-foreground transition-all',
+                'font-sans text-base font-extrabold text-foreground break-words transition-all',
                 chore.completed && !isRecurring && 'line-through text-muted-foreground'
               )}
             >
@@ -179,7 +179,7 @@ export function ChoreCard({
               )}
               {/* Assignee label */}
               {chore.assignedToAll ? (
-                <span className="flex items-center gap-1 text-primary">
+                <span className="flex items-center gap-1 font-bold text-foreground">
                   <Users className="w-3 h-3" />
                   Everyone
                 </span>
@@ -209,7 +209,7 @@ export function ChoreCard({
                         "flex items-center gap-1 rounded-full text-xs",
                         "p-0.5 sm:px-2 sm:py-1", // Compact on mobile
                         mc.completedToday 
-                          ? "bg-success/20 text-success" 
+                          ? "bg-success-soft text-success-soft-foreground" 
                           : "bg-muted text-muted-foreground"
                       )}
                       title={`${member.nickname}${mc.completedToday ? ' ✓' : ''}`}
@@ -218,7 +218,7 @@ export function ChoreCard({
                         <MemberAvatar nickname={member.nickname} color={member.avatarColor} size="xs" />
                         {mc.completedToday && (
                           <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-success rounded-full flex items-center justify-center sm:hidden">
-                            <Check className="w-2 h-2 text-white" />
+                            <Check className="w-2 h-2 text-success-foreground" />
                           </div>
                         )}
                       </div>
@@ -231,11 +231,11 @@ export function ChoreCard({
             )}
           </div>
 
-          <div className="flex items-center gap-1 sm:gap-2">
+          <div className="flex shrink-0 basis-full items-center justify-end gap-1 sm:basis-auto">
             {/* Expand button for history */}
             <CollapsibleTrigger asChild>
               <button 
-                className="p-2 rounded-full hover:bg-muted transition-colors text-muted-foreground"
+                className="grid h-11 w-11 place-items-center rounded-full hover:bg-muted transition-colors text-muted-foreground"
                 title="View history"
               >
                 <ChevronDown className={cn(
@@ -248,10 +248,10 @@ export function ChoreCard({
             {/* Assignment dropdown */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button className="p-1 rounded-full hover:bg-muted transition-colors">
+                <button className="grid h-11 w-11 place-items-center rounded-full hover:bg-muted transition-colors">
                   {assignedMembers.length > 1 || chore.assignedToAll ? (
-                    <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
-                      <Users className="w-4 h-4 text-primary" />
+                    <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center">
+                      <Users className="w-4 h-4" />
                     </div>
                   ) : assignedMembers.length === 1 ? (
                     <MemberAvatar
@@ -260,8 +260,8 @@ export function ChoreCard({
                       size="sm"
                     />
                   ) : (
-                    <div className="w-8 h-8 rounded-full border-2 border-dashed border-muted-foreground/30 flex items-center justify-center">
-                      <User className="w-4 h-4 text-muted-foreground/50" />
+                    <div className="w-8 h-8 rounded-full border-2 border-dashed border-input flex items-center justify-center">
+                      <User className="w-4 h-4 text-muted-foreground" />
                     </div>
                   )}
                 </button>
@@ -297,7 +297,7 @@ export function ChoreCard({
             {isAdmin && (
               <button
                 onClick={onDelete}
-                className="p-2 rounded-full hover:bg-destructive/10 text-muted-foreground hover:text-destructive transition-colors"
+                className="grid h-11 w-11 place-items-center rounded-full hover:bg-destructive-soft text-muted-foreground hover:text-destructive transition-colors"
                 title="Delete chore (admin only)"
               >
                 <Trash2 className="w-4 h-4" />

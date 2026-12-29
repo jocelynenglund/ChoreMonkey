@@ -1,6 +1,7 @@
+import { MonkeyMark } from '@/components/MonkeyMark';
 import { useState, useEffect } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Lock, Home } from 'lucide-react';
+import { ArrowLeft, Home } from 'lucide-react';
 import { PinInput } from '@/components/PinInput';
 import { MemberSelector } from '@/components/MemberSelector';
 import { useHouseholdStore } from '@/stores/householdStore';
@@ -53,9 +54,7 @@ export default function AccessHousehold() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="w-12 h-12 rounded-xl gradient-monkey flex items-center justify-center mx-auto mb-4 animate-pulse">
-            <span className="text-2xl">🐵</span>
-          </div>
+          <MonkeyMark className="mx-auto mb-4 h-20 w-20 animate-pulse" />
           <p className="text-muted-foreground">Loading...</p>
         </div>
       </div>
@@ -111,16 +110,14 @@ export default function AccessHousehold() {
         {/* Back button */}
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground mb-8 transition-colors"
+          className="inline-flex min-h-11 items-center gap-2 font-bold hover:underline mb-6"
         >
           <ArrowLeft className="w-4 h-4" />
           Back
         </Link>
 
         <div className="card-elevated p-8 text-center">
-          <div className="w-14 h-14 rounded-2xl gradient-sage flex items-center justify-center mx-auto mb-6">
-            <Lock className="w-7 h-7 text-primary-foreground" />
-          </div>
+          <MonkeyMark className="mx-auto mb-4 h-24 w-24" />
 
           <h1 className="text-2xl font-bold mb-1">{household.name}</h1>
           <p className="text-muted-foreground mb-8">

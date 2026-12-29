@@ -42,8 +42,8 @@ export function TeamTab({
     <div>
       {/* Members Strip */}
       <div className="card-elevated p-4 mb-6">
-        <div className="flex items-center justify-between mb-3">
-          <h2 className="font-semibold text-sm text-muted-foreground">Family Members</h2>
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 className="text-xl font-extrabold">Family Members</h2>
           <InviteDialog onGenerate={onGenerateInvite} />
         </div>
         <div className="flex gap-3 overflow-x-auto pb-2 pt-1 px-1 -mx-1">
@@ -54,7 +54,7 @@ export function TeamTab({
               style={{ width: '72px', minWidth: '72px' }}
             >
               <button
-                className="flex flex-col items-center gap-1 cursor-pointer w-full"
+                className="flex min-h-11 flex-col items-center gap-1 cursor-pointer w-full"
                 title={member.status || member.nickname}
                 onClick={() =>
                   member.status &&

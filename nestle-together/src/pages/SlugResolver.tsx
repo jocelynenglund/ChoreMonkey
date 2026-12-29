@@ -1,3 +1,4 @@
+import { MonkeyMark } from '@/components/MonkeyMark';
 import { useEffect, useState } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
 import { getHouseholdBySlug } from '@/features/household/api';
@@ -22,9 +23,7 @@ export default function SlugResolver() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="w-12 h-12 rounded-xl gradient-monkey flex items-center justify-center mx-auto mb-4">
-            <span className="text-2xl">🐵</span>
-          </div>
+          <MonkeyMark className="mx-auto mb-4 h-20 w-20" />
           <h1 className="text-xl font-bold mb-2">Household not found</h1>
           <p className="text-muted-foreground">
             No household exists at <span className="font-mono">/h/{slug}</span>
@@ -41,9 +40,7 @@ export default function SlugResolver() {
   return (
     <div className="min-h-screen flex items-center justify-center">
       <div className="text-center">
-        <div className="w-12 h-12 rounded-xl gradient-monkey flex items-center justify-center mx-auto mb-4 animate-pulse">
-          <span className="text-2xl">🐵</span>
-        </div>
+        <MonkeyMark className="mx-auto mb-4 h-20 w-20 animate-pulse" />
         <p className="text-muted-foreground">Looking up household...</p>
       </div>
     </div>

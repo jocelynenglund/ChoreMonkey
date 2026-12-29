@@ -16,7 +16,7 @@ export function DisplayTodayList({ today }: DisplayTodayListProps) {
       {today.chores.map((chore) => (
         <li key={chore.choreId} className="flex items-center gap-2 text-sm">
           {chore.state === 'done' ? (
-            <CheckCircle2 className="h-4 w-4 text-green-500 shrink-0" aria-hidden />
+            <CheckCircle2 className="h-4 w-4 text-success shrink-0" aria-hidden />
           ) : (
             <Circle className="h-4 w-4 text-muted-foreground shrink-0" aria-hidden />
           )}

@@ -17,10 +17,10 @@ export interface Changelog {
 }
 
 const typeConfig = {
-  feature: { icon: Sparkles, color: 'text-green-500', bg: 'bg-green-100', label: 'New' },
-  fix: { icon: Bug, color: 'text-amber-500', bg: 'bg-amber-100', label: 'Fix' },
-  refactor: { icon: Wrench, color: 'text-blue-500', bg: 'bg-blue-100', label: 'Improved' },
-  update: { icon: Zap, color: 'text-purple-500', bg: 'bg-purple-100', label: 'Update' },
+  feature: { icon: Sparkles, color: 'text-success-soft-foreground', bg: 'bg-success-soft', label: 'New' },
+  fix: { icon: Bug, color: 'text-destructive-soft-foreground', bg: 'bg-destructive-soft', label: 'Fix' },
+  refactor: { icon: Wrench, color: 'text-foreground', bg: 'bg-muted', label: 'Improved' },
+  update: { icon: Zap, color: 'text-highlight-foreground', bg: 'bg-highlight', label: 'Update' },
 };
 
 function formatDate(dateStr: string): string {

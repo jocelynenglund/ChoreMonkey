@@ -27,7 +27,7 @@ export function MemberSelector({
           className={cn(
             'flex flex-col items-center gap-2 p-3 rounded-2xl transition-all duration-200',
             selectedId === member.id
-              ? 'bg-primary/10 ring-2 ring-primary'
+              ? 'bg-muted ring-2 ring-primary'
               : 'hover:bg-muted'
           )}
         >
@@ -45,7 +45,7 @@ export function MemberSelector({
             className={cn(
               'text-sm font-medium',
               selectedId === member.id
-                ? 'text-primary'
+                ? 'text-foreground font-extrabold'
                 : 'text-muted-foreground'
             )}
           >

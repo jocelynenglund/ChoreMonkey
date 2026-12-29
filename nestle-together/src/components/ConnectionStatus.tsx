@@ -23,14 +23,14 @@ export function ConnectionStatus({
     // Show green dot for live updates
     return (
       <div 
-        className="flex items-center gap-1.5 text-xs text-green-600"
+        className="flex items-center gap-1.5 text-xs text-success"
         title="Live updates active"
       >
         <span className="relative flex h-2 w-2">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span>
+          <span className="relative inline-flex rounded-full h-2 w-2 bg-success"></span>
         </span>
-        <Wifi className="h-3 w-3" />
+        <Wifi className="sr-only h-3 w-3 sm:not-sr-only sm:h-3 sm:w-3" />
       </div>
     );
   }
@@ -39,11 +39,11 @@ export function ConnectionStatus({
     // Show connecting state
     return (
       <div 
-        className="flex items-center gap-1.5 text-xs text-amber-600"
+        className="flex items-center gap-1.5 text-xs text-muted-foreground"
         title="Connecting..."
       >
         <span className="relative flex h-2 w-2">
-          <span className="animate-pulse inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+          <span className="animate-pulse inline-flex rounded-full h-2 w-2 bg-muted-foreground"></span>
         </span>
         <Wifi className="h-3 w-3 animate-pulse" />
       </div>
@@ -54,7 +54,7 @@ export function ConnectionStatus({
   return (
     <div className="flex items-center gap-2">
       <div 
-        className="flex items-center gap-1 text-xs text-muted-foreground cursor-pointer hover:text-foreground transition-colors"
+        className="flex h-11 w-8 items-center justify-center gap-1 text-xs text-muted-foreground cursor-pointer hover:text-foreground transition-colors"
         onClick={onReconnect}
         title="Click to try reconnecting"
       >
@@ -63,7 +63,7 @@ export function ConnectionStatus({
       <Button
         variant="ghost"
         size="sm"
-        className="h-7 px-2"
+        className="w-11 px-0"
         onClick={onRefresh}
         disabled={isRefreshing}
         title="Refresh data"
