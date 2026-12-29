@@ -116,7 +116,8 @@ public static class MyChoresView
                     choreId,
                     chore.DisplayName,
                     currentPeriodResult.CompletedAt!.Value,
-                    completedByName));
+                    completedByName,
+                    chore.IsOptional));
             }
             else
             {
@@ -124,7 +125,8 @@ public static class MyChoresView
                     choreId,
                     chore.DisplayName,
                     chore.Frequency?.Type,
-                    GetDueDescription(chore.Frequency, today, currentWeekStart)));
+                    GetDueDescription(chore.Frequency, today, currentWeekStart),
+                    chore.IsOptional));
             }
             
             // Check for PREVIOUS period overdue (separate from current period)

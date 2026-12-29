@@ -1,0 +1,13 @@
+<resources>
+    <!-- Banana Grin, from nestle-together/src/index.css. -->
+    <color name="background">#FFD12B</color>
+    <color name="ink">#2E1905</color>
+    <color name="card">#FFFFFF</color>
+    <color name="done">#FFF0A8</color>
+    <color name="success">#1A6E37</color>
+    <color name="on_success">#FFFFFF</color>
+    <color name="late">#BE2D17</color>
+    <color name="on_late">#FFFFFF</color>
+    <color name="ring">#8A6420</color>
+    <color name="muted">#5F420E</color>
+</resources>

@@ -221,6 +221,21 @@ public class ChoresViewSpecs
             .ThenView("My Chores", Mine, new { pending = new[] { new { choreId = DishesId } }, overdue = Array.Empty<object>() });
 
     [Fact]
+    public void A_bonus_chore_says_it_is_optional_while_pending() =>
+        Chores.Scenario("A bonus chore says it is optional while pending")
+            .Given(AnnJoined, Dishes with { IsOptional = true }, AssignedTo(DishesId, Ann), Laundry, AssignedTo(LaundryId, Ann), Done(LaundryId, Ann, Now.AddDays(-7)))
+            .ThenView("My Chores", Mine, new
+            {
+                pending = new[] { new { choreId = DishesId, isOptional = true }, new { choreId = LaundryId, isOptional = false } },
+            });
+
+    [Fact]
+    public void A_done_bonus_chore_says_it_is_optional() =>
+        Chores.Scenario("A done bonus chore says it is optional")
+            .Given(AnnJoined, Dishes with { IsOptional = true }, AssignedTo(DishesId, Ann), Done(DishesId, Ann, Now))
+            .ThenView("My Chores", Mine, new { completed = new[] { new { choreId = DishesId, isOptional = true } } });
+
+    [Fact]
     public void A_chore_for_someone_else_is_not_mine() =>
         Chores.Scenario("A chore for someone else is not mine")
             .Given(AnnJoined, BobJoined, Dishes, AssignedTo(DishesId, Bob))

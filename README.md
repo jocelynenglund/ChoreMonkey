@@ -18,6 +18,16 @@ The household and the names in the picture are invented.
 - Installs on a phone as a web app, and follows the device's light or dark setting.
 - A read-only link lets a connected screen show today's chores. It never shows pay or money.
 
+## Android app
+
+A small app for children's phones, in [`android/`](android/): the site in a window, and a home-screen widget with today's chores. It is not on Google Play. You build it yourself and sideload it. See [Build the Android app](#build-the-android-app).
+
+- Tap a chore to mark it done. Undo is there for five seconds, and nothing is recorded if you use it.
+- Missed chores are shown in red. Tapping one opens the app, where you say whether it was done.
+- Bonus chores are left to the app, since they add money.
+- Without internet the chore stays to do and says so.
+- The widget catches up when you tap, when the app is opened or closed, and about every 30 minutes.
+
 ## How the allowance works
 
 1. An admin sets each person's base salary and the day of the month that is payday (the 25th unless changed).
@@ -35,6 +45,7 @@ ChoreMonkey only works the sums out. It does not move any money.
 - `ChoreMonkey.Core`: vertical slices under `Feature/`, one folder per command or view. State is derived from events.
 - `ChoreMonkey.Events`: the events, stored as files.
 - `nestle-together`: the web app (React, TypeScript, Tailwind, shadcn/ui). Live updates use SignalR.
+- `android`: the Android app and widget (Kotlin, Jetpack Glance).
 - `ChoreMonkey.Gwt.Tests`: Given/When/Then specs for the rules, with no host or disk.
 - `ChoreMonkey.IntegrationTests`: tests against the API.
 - `ChoreMonkey.AppHost`: runs the API and web app together with .NET Aspire.
@@ -80,3 +91,33 @@ For the browser tests, build and serve the web app the way they expect:
 VITE_API_URL=http://localhost:5536 npm run build
 E2E_BASE_URL=http://localhost:4173 npm run test:e2e
 ```
+
+## Build the Android app
+
+The app bundles the Baloo 2 and Nunito fonts, both under the SIL Open Font License.
+
+You need JDK 17 and the Android SDK (`ANDROID_HOME`). Android 8 or newer on the phone.
+
+```bash
+cd android
+./gradlew testDebugUnitTest   # the widget's rules
+./gradlew assembleDebug       # app/build/outputs/apk/debug/
+```
+
+The debug build installs beside the real one and can be pointed at a locally run site and API, `10.0.2.2` being the emulator's name for your computer (the only address it may reach without https):
+
+```bash
+./gradlew assembleDebug -PsiteUrl=http://10.0.2.2:4173 -PapiUrl=http://10.0.2.2:5536
+```
+
+The API only accepts browser requests from known addresses, so for the site to work in the emulator, serve it and `/api` from one address through a small proxy.
+
+A release build needs a signing key of your own, given as environment variables or in `android/keystore.properties` (ignored by git): `UPLOAD_KEYSTORE_PATH`, `UPLOAD_KEYSTORE_PASSWORD`, `UPLOAD_KEY_ALIAS`, `UPLOAD_KEY_PASSWORD`.
+
+```bash
+./gradlew assembleRelease -PversionCode=2 -PversionName=1.1   # app/build/outputs/apk/release/
+```
+
+Copy the APK to the phone and open it, or run `adb install -r app-release.apk`. Android asks you to allow installing from that source. To update, build with a higher `versionCode` and the same key; the phone keeps its data. Then hold a finger on the home screen, choose Widgets, and add ChoreMonkey.
+
+For family links (`/h/your-family`) to open in the app without asking, the site's `/.well-known/assetlinks.json` must list the fingerprint of the key that signed the APK. With your own key, change `nestle-together/public/.well-known/assetlinks.json`.

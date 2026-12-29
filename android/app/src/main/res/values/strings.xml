@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">ChoreMonkey</string>
+    <string name="widget_label">Today\'s chores</string>
+    <string name="widget_description">Your chores for today. Tap one when it\'s done.</string>
+    <string name="family_question">What\'s your family\'s short name?</string>
+    <string name="family_hint">It\'s the last part of the /h/… link shown under your household\'s name. You can paste the whole link.</string>
+    <string name="family_example">your-family</string>
+    <string name="family_find">Go</string>
+    <string name="family_unknown">We couldn\'t find that family. Check the spelling and try again.</string>
+    <string name="no_internet">No internet, try again</string>
+    <string name="did_not_work">Didn\'t work, try again</string>
+    <string name="offline_title">Can\'t reach ChoreMonkey</string>
+    <string name="offline_text">Check the internet and try again.</string>
+    <string name="retry">Try again</string>
+    <string name="change_family">Change family</string>
+</resources>

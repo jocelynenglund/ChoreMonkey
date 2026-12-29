@@ -13,7 +13,8 @@ public record MyChoreDto(
     Guid ChoreId,
     string DisplayName,
     string? FrequencyType,
-    string? DueDescription);
+    string? DueDescription,
+    bool IsOptional = false);  // a bonus chore: doing it adds money
 
 public record MyOverdueChoreDto(
     Guid ChoreId,
@@ -26,7 +27,8 @@ public record MyCompletedChoreDto(
     Guid ChoreId,
     string DisplayName,
     DateTime CompletedAt,
-    string? CompletedByName = null);  // null = completed by me; set when someone else did a shared chore
+    string? CompletedByName = null,  // null = completed by me; set when someone else did a shared chore
+    bool IsOptional = false);
 
 public record GetMyChoresResponse(
     List<MyChoreDto> Pending,
