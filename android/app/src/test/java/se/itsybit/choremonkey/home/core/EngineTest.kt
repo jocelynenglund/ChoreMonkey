@@ -181,4 +181,10 @@ class EngineTest {
         assertEquals("cat", row().choreId)
         assertEquals(Problem.NO_INTERNET, store.state.refreshProblem)
     }
+
+    @Test fun `an answer still counts when only the parent flag changed meanwhile`() = runTest {
+        api.onSend = { engine.signedIn(juno.copy(isAdmin = true)) }
+        tapAndWait()
+        assertEquals(Kind.DONE, row().kind)
+    }
 }

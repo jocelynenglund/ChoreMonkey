@@ -111,7 +111,7 @@ class Engine(private val store: StateStore, private val api: ChoreService, priva
 
     /** Applies an answer only if the same child is still signed in. */
     private fun settle(session: Session, change: (WidgetState) -> WidgetState) {
-        store.update { if (it.session == session) change(it) else it }
+        store.update { if (session.sameMember(it.session)) change(it) else it }
     }
 
     private fun problemOf(error: Throwable): Problem =

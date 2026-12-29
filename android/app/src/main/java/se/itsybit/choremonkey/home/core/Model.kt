@@ -2,9 +2,14 @@ package se.itsybit.choremonkey.home.core
 
 import kotlinx.serialization.Serializable
 
-/** Who is signed in. Ids only: the PIN stays in the web app. */
+/**
+ * Who is signed in. Ids only: the PIN stays in the web app. isAdmin says what to show a parent; it is not
+ * a safeguard, since the API asks nothing of whoever reads these.
+ */
 @Serializable
-data class Session(val householdId: String, val memberId: String)
+data class Session(val householdId: String, val memberId: String, val isAdmin: Boolean = false) {
+    fun sameMember(other: Session?) = other != null && other.householdId == householdId && other.memberId == memberId
+}
 
 /** In the order the widget lists them. */
 @Serializable
@@ -35,6 +40,10 @@ data class WidgetState(
     val problems: Map<String, Problem> = emptyMap(),
     val refreshProblem: Problem? = null,
     val lastTapAt: Long = 0,
+    /** The payday last heard of (yyyy-MM-dd). The only thing about pay that is ever saved. */
+    val payday: String? = null,
+    /** What the Family widget shows, for parents. */
+    val family: FamilyData? = null,
 )
 
 // The API's my-chores answer. isOptional has no default on purpose: an API that does not say
