@@ -196,7 +196,7 @@ test.describe("What's New", () => {
     await createHousehold(page, householdName);
 
     // Click monkey logo
-    await page.locator('text=🐵').click();
+    await page.getByRole('button', { name: "What's New" }).click();
 
     // Should show What's New dialog
     await expect(page.locator("text=/what's new/i")).toBeVisible();
