@@ -29,13 +29,13 @@ describe('home page', () => {
   it('shows create or join to a device that has not joined', () => {
     open();
     expect(screen.queryByText('dashboard')).toBeNull();
-    expect(screen.getByText(/Make chores fun/)).toBeTruthy();
+    expect(screen.getByRole('heading', { name: /Payday is/ })).toBeTruthy();
   });
 
   it('stays when the household could not be opened, so the two pages never bounce', () => {
     useAppStore.setState({ currentHouseholdId: 'gone', currentMemberId: 'm1', isAuthenticated: true });
     open({ pathname: '/', state: { stay: true } });
     expect(screen.queryByText('dashboard')).toBeNull();
-    expect(screen.getByText(/Make chores fun/)).toBeTruthy();
+    expect(screen.getByRole('heading', { name: /Payday is/ })).toBeTruthy();
   });
 });
