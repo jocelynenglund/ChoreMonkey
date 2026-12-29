@@ -21,10 +21,25 @@ function fakeStore(initial: Record<string, unknown>) {
 }
 
 describe('the bridge to the Android app', () => {
-  it('sends household, member and signed-in state, and nothing else', () => {
+  it('sends household, member, parent or not and signed-in state, and nothing else', () => {
     const message = sessionMessage({ ...signedIn, currentPinCode: '1234', isAdmin: true } as never);
 
-    expect(JSON.parse(message)).toEqual({ signedIn: true, householdId: 'h-1', memberId: 'm-1' });
+    expect(JSON.parse(message)).toEqual({ signedIn: true, householdId: 'h-1', memberId: 'm-1', isAdmin: true });
+    expect(message).not.toContain('1234');
+  });
+
+  it('is not a parent unless the site says so', () => {
+    expect(JSON.parse(sessionMessage(signedIn)).isAdmin).toBe(false);
+  });
+
+  it('posts again when the same member turns out to be a parent', () => {
+    const store = fakeStore({ ...signedIn, isAdmin: false });
+    const postMessage = vi.fn();
+
+    connectNativeApp(store as never, { postMessage });
+    store.set({ isAdmin: true });
+
+    expect(postMessage.mock.calls.map(([m]) => JSON.parse(m).isAdmin)).toEqual([false, true]);
   });
 
   it('is signed out without a member', () => {
@@ -43,7 +58,7 @@ describe('the bridge to the Android app', () => {
 
     expect(postMessage.mock.calls.map(([m]) => JSON.parse(m))).toEqual([
       { signedIn: false },
-      { signedIn: true, householdId: 'h-1', memberId: 'm-1' },
+      { signedIn: true, householdId: 'h-1', memberId: 'm-1', isAdmin: false },
       { signedIn: false },
     ]);
   });
