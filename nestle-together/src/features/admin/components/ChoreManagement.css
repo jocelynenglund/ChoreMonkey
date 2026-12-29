@@ -274,3 +274,4 @@
 @media (max-width: 480px) {
   .chore-card > .chore-info { flex-basis: 100%; }
 }
+.chore-management .form-actions button { min-height: 2.75rem; border-radius: 999px; padding-inline: 1.25rem; }

@@ -361,3 +361,4 @@
 .history-period { border-color: hsl(var(--border)); }
 .history-payout-row { flex-wrap: wrap; }
 .saved-message { background: hsl(var(--success-soft)); color: hsl(var(--success-soft-foreground)); }
+.salary-admin .form-actions button { min-height: 2.75rem; border-radius: 999px; padding-inline: 1.25rem; }
