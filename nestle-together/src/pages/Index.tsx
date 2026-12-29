@@ -1,5 +1,5 @@
 import { Link, Navigate, useLocation } from 'react-router-dom';
-import { Users, Home, Lock, Coins, Check, Banana } from 'lucide-react';
+import { Users, Home, Lock, Coins, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { MonkeyMark } from '@/components/MonkeyMark';
 import { Leaves } from '@/components/Leaves';
@@ -16,7 +16,7 @@ function PaydayCard() {
   return (
     <div className="mx-auto w-full max-w-sm" aria-hidden="true">
       <MonkeyMark className="mx-auto -mb-[1.6rem] block h-44 w-44 lg:-mb-8 lg:h-56 lg:w-56" />
-      <div className="relative rounded-3xl bg-card text-card-foreground shadow-soft">
+      <div className="relative rounded-3xl bg-card text-left text-card-foreground shadow-soft">
         <div className="absolute -top-3 left-1/2 flex w-52 -translate-x-1/2 justify-between lg:w-64">
           <span className="h-7 w-12 rounded-2xl bg-[#5A3212]" />
           <span className="h-7 w-12 rounded-2xl bg-[#5A3212]" />
@@ -65,8 +65,10 @@ const Index = () => {
 
           <div className="flex w-full flex-col items-center gap-4 lg:flex-1 lg:items-start">
             <p className="hidden font-display text-4xl font-extrabold lg:block">ChoreMonkey</p>
-            <h1 className="text-4xl font-extrabold leading-[1.02] sm:text-5xl lg:text-7xl">
-              Chores aren’t fun. <span className="block">Payday is.</span>
+            <h1 className="text-4xl font-extrabold leading-[1.02] sm:text-5xl lg:text-[4.25rem]">
+              Chores aren’t <br className="hidden lg:inline" />
+              fun. <br className="lg:hidden" />
+              Payday is.
             </h1>
             <p className="max-w-md text-balance text-base font-semibold text-muted-foreground lg:text-xl">
               A missed required chore can take off what you decide. Bonus chores add to it. The monkey does the sums.
@@ -103,7 +105,11 @@ const Index = () => {
 
       <footer className="relative mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-6 pb-3 text-sm font-semibold">
         <span className="flex items-center gap-1.5">
-          Made with <Banana className="h-4 w-4" aria-label="bananas" /> for families
+          Made with
+          <svg viewBox="0 0 28 22" className="h-4 w-5" role="img" aria-label="bananas">
+            <path d="M4 7C6 17 18 20 24 12L22 8C17 13 10 11 8 5Z" fill="#FFF0A8" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+          </svg>
+          for families
         </span>
         <Link to="/changelog" className="inline-flex min-h-11 items-center font-extrabold underline underline-offset-4">
           What's New
