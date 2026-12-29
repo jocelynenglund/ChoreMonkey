@@ -20,7 +20,7 @@ _Generated: 2026-04-03_
 - Bonus Chores section (optional chores)
 - Recent Activity timeline
 - Add Chore button (admin)
-- What's New modal (🐵 logo click)
+- What's New modal (monkey mark click)
 
 ### Dialogs launched from Dashboard
 | Dialog | Trigger | Who sees it |
@@ -29,7 +29,7 @@ _Generated: 2026-04-03_
 | ProfileDialog | Tap own avatar | All |
 | AllowanceDialog | From ProfileDialog | All |
 | InviteDialog | Invite button in members strip | All |
-| WhatsNewDialog | 🐵 logo | All |
+| WhatsNewDialog | Monkey mark | All |
 | SettingsDialog | ⚙️ gear icon | Admin only |
 | SalaryManagementDialog (AdminPanel) | Button inside SettingsDialog | Admin only |
 | RemoveMemberDialog | Hover on member avatar (admin) | Admin only |
