@@ -1,6 +1,7 @@
 package se.itsybit.choremonkey.home.data
 
 import android.content.Context
+import android.content.SharedPreferences
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.SerializationException
@@ -10,8 +11,9 @@ import se.itsybit.choremonkey.home.core.StateStore
 import se.itsybit.choremonkey.home.core.WidgetState
 
 /** The widget's state and the family's short name, on this device. */
-class PrefsStore(context: Context) : StateStore {
-    private val prefs = context.getSharedPreferences("choremonkey", Context.MODE_PRIVATE)
+class PrefsStore(private val prefs: SharedPreferences) : StateStore {
+    constructor(context: Context) : this(context.getSharedPreferences("choremonkey", Context.MODE_PRIVATE))
+
     private val json = Json { ignoreUnknownKeys = true }
     private val flow = MutableStateFlow(load())
     val state: StateFlow<WidgetState> get() = flow
@@ -37,7 +39,8 @@ class PrefsStore(context: Context) : StateStore {
         }
 
     var family: String?
-        get() = prefs.getString(FAMILY, null)
+        // 1.2 let the Family widget's clock write a number over the name: read that as no name.
+        get() = prefs.all[FAMILY] as? String
         set(value) {
             prefs.edit().putString(FAMILY, value).apply()
         }
@@ -46,8 +49,10 @@ class PrefsStore(context: Context) : StateStore {
     @Synchronized
     fun timeFor(key: String, every: Long): Boolean {
         val now = System.currentTimeMillis()
-        if (now - prefs.getLong(key, 0) in 0 until every) return false
-        prefs.edit().putLong(key, now).apply()
+        // Its own names, apart from everything else that is stored.
+        val clock = "clock_$key"
+        if (now - prefs.getLong(clock, 0) in 0 until every) return false
+        prefs.edit().putLong(clock, now).apply()
         return true
     }
 
