@@ -10,4 +10,7 @@
     <color name="on_late">#FFFFFF</color>
     <color name="ring">#8A6420</color>
     <color name="muted">#5F420E</color>
+    <color name="divider">#222E1905</color>
+    <!-- Behind the monkey in dark mode. -->
+    <color name="monkey_tile">#FFD12B</color>
 </resources>

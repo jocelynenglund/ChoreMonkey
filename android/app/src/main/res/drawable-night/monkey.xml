@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Brown on dark brown is hard to see, so the monkey sits on a brand-yellow tile. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/monkey_tile" />
+    <item>
+        <inset android:drawable="@drawable/ic_monkey" android:inset="8%" />
+    </item>
+</layer-list>

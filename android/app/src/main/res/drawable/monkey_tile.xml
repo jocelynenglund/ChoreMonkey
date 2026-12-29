@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A vector, so that the corners stay in proportion at every size. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp" android:height="96dp" android:viewportWidth="100" android:viewportHeight="100">
+    <path android:fillColor="@color/monkey_tile"
+        android:pathData="M27,0h46a27,27 0,0 1,27 27v46a27,27 0,0 1,-27 27h-46a27,27 0,0 1,-27 -27v-46a27,27 0,0 1,27 -27z" />
+</vector>

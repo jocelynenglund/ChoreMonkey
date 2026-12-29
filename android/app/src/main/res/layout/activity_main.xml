@@ -35,7 +35,7 @@
                     android:layout_width="128dp"
                     android:layout_height="128dp"
                     android:importantForAccessibility="no"
-                    android:src="@drawable/ic_monkey" />
+                    android:src="@drawable/monkey" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -112,7 +112,7 @@
                 android:layout_width="128dp"
                 android:layout_height="128dp"
                 android:importantForAccessibility="no"
-                android:src="@drawable/ic_monkey" />
+                android:src="@drawable/monkey" />
 
             <TextView
                 android:layout_width="wrap_content"

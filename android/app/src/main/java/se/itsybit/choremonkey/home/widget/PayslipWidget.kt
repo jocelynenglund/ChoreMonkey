@@ -110,7 +110,7 @@ private fun Message(text: String, below: String? = null, heading: Boolean = fals
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         if (monkey >= 24f) {
-            Image(ImageProvider(R.drawable.ic_monkey), contentDescription = null, modifier = GlanceModifier.size(monkey.dp))
+            Image(ImageProvider(R.drawable.monkey), contentDescription = null, modifier = GlanceModifier.size(monkey.dp))
         }
         if (heading) {
             Image(
