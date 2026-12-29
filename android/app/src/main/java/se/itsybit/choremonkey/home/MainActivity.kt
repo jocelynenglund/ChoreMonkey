@@ -1,10 +1,14 @@
 package se.itsybit.choremonkey.home
 
+import android.Manifest
 import android.annotation.SuppressLint
+import android.app.AlertDialog
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.text.format.DateFormat
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.webkit.RenderProcessGoneDetail
@@ -20,6 +24,7 @@ import android.widget.EditText
 import android.widget.TextView
 import androidx.activity.ComponentActivity
 import androidx.activity.addCallback
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
@@ -34,14 +39,17 @@ import androidx.webkit.WebViewFeature
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.Calendar
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import se.itsybit.choremonkey.home.core.ApiException
+import se.itsybit.choremonkey.home.core.ReminderRules
 import se.itsybit.choremonkey.home.core.parseFamily
 import se.itsybit.choremonkey.home.core.parseSessionMessage
+import se.itsybit.choremonkey.home.notify.Notifications
 import se.itsybit.choremonkey.home.work.Work
 
 /** The ChoreMonkey site in a WebView, after asking once which family this is. */
@@ -57,6 +65,13 @@ class MainActivity : ComponentActivity() {
     private val site: Uri = Uri.parse(BuildConfig.SITE_URL)
     private var askingFamily = false
     private var forgetHistory = false
+
+    private var question: AlertDialog? = null
+    private val permission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        app.store.updateReminder { it.copy(refused = !granted) }
+        val chosen = app.store.readReminder()
+        if (granted) app.setReminder(true, chosen.at, chosen.sound)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -87,12 +102,17 @@ class MainActivity : ComponentActivity() {
         findViewById<View>(R.id.offline_change_family).setOnClickListener { askFamily() }
         findViewById<View>(R.id.offline_retry).setOnClickListener { retry() }
         onBackPressedDispatcher.addCallback(this) { back() }
-        offerChangeFamilyShortcut()
+        offerShortcuts()
 
         // "Change family" shows while nobody is signed in.
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 app.store.state.map { it.session == null }.distinctUntilChanged().collect { showFooter() }
+            }
+        }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                app.store.state.map { it.session }.distinctUntilChanged().collect { askAboutReminder() }
             }
         }
 
@@ -123,6 +143,42 @@ class MainActivity : ComponentActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         web.saveState(outState)
+    }
+
+    override fun onDestroy() {
+        question?.setOnCancelListener(null)
+        question?.dismiss()
+        super.onDestroy()
+    }
+
+    /** Asked once, after signing in. Only Yes leads on to Android's own question. */
+    private fun askAboutReminder() {
+        val reminder = app.store.readReminder()
+        if (question?.isShowing == true || !ReminderRules.shouldAsk(reminder, app.store.read().session)) return
+        val time = Calendar.getInstance().apply {
+            set(Calendar.HOUR_OF_DAY, reminder.at / 60)
+            set(Calendar.MINUTE, reminder.at % 60)
+        }.time
+        question = AlertDialog.Builder(this)
+            .setMessage(getString(R.string.reminder_question, DateFormat.getTimeFormat(this).format(time)))
+            .setPositiveButton(R.string.reminder_yes) { _, _ -> sayYes() }
+            .setNegativeButton(R.string.reminder_not_now) { _, _ -> answered() }
+            .setOnCancelListener { answered() }
+            .show()
+    }
+
+    private fun answered() {
+        app.store.updateReminder { it.copy(asked = true) }
+    }
+
+    private fun sayYes() {
+        answered()
+        if (Build.VERSION.SDK_INT >= 33 && Notifications.needsPermission(this)) {
+            permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            val reminder = app.store.readReminder()
+            app.setReminder(true, reminder.at, reminder.sound)
+        }
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -178,6 +234,11 @@ class MainActivity : ComponentActivity() {
                     Work.refresh(this)
                     sessionChanged()
                 }
+            }
+            // Only this app version has it, so the site knows whether to offer "Reminders".
+            WebViewCompat.addWebMessageListener(web, "ChoreMonkeyReminders", setOf(origin)) { _, message, sourceOrigin, isMainFrame, _ ->
+                if (!isMainFrame || !sameOrigin(sourceOrigin) || message.data != "open") return@addWebMessageListener
+                startActivity(Intent(this, ReminderActivity::class.java))
             }
         }
     }
@@ -337,14 +398,21 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun offerChangeFamilyShortcut() {
-        val shortcut = ShortcutInfoCompat.Builder(this, "change-family")
-            .setShortLabel(getString(R.string.change_family))
-            .setIcon(IconCompat.createWithResource(this, R.mipmap.ic_launcher))
-            .setIntent(Intent(this, MainActivity::class.java).setAction(CHANGE_FAMILY))
-            .build()
-        ShortcutManagerCompat.setDynamicShortcuts(this, listOf(shortcut))
+    private fun offerShortcuts() {
+        ShortcutManagerCompat.setDynamicShortcuts(
+            this,
+            listOf(
+                shortcut("change-family", R.string.change_family, Intent(this, MainActivity::class.java).setAction(CHANGE_FAMILY)),
+                shortcut("reminders", R.string.reminders, Intent(this, ReminderActivity::class.java).setAction(Intent.ACTION_VIEW)),
+            ),
+        )
     }
+
+    private fun shortcut(id: String, label: Int, intent: Intent) = ShortcutInfoCompat.Builder(this, id)
+        .setShortLabel(getString(label))
+        .setIcon(IconCompat.createWithResource(this, R.mipmap.ic_launcher))
+        .setIntent(intent)
+        .build()
 
     companion object {
         val Open = ActionParameters.Key<String>("open")

@@ -17,4 +17,23 @@
     <string name="family_widget_description">For parents: how everybody is doing today.</string>
     <string name="payslip_widget_label">Payslip</string>
     <string name="payslip_widget_description">Your pay so far. Hidden until you tap.</string>
+    <string name="reminders">Reminders</string>
+    <string name="reminder_channel">Chore reminder</string>
+    <string name="reminder_question">Want a reminder at %1$s if chores are left?</string>
+    <string name="reminder_yes">Yes</string>
+    <string name="reminder_not_now">Not now</string>
+    <string name="reminder_switch">Daily chore reminder</string>
+    <string name="reminder_about">One a day, only if chores are left.</string>
+    <string name="reminder_time">Time: %1$s</string>
+    <string name="reminder_sound">Sound</string>
+    <string name="sound_monkey">Monkey</string>
+    <string name="sound_boing">Boing</string>
+    <string name="sound_drum">Drum roll</string>
+    <string name="play">Play</string>
+    <string name="play_sound">Play %1$s</string>
+    <string name="reminder_silent">Your phone is on silent, so you won\'t hear it.</string>
+    <string name="reminder_blocked">Android isn\'t letting ChoreMonkey send notifications.</string>
+    <string name="reminder_open_settings">Open notification settings</string>
+    <string name="reminder_early">At this time ChoreMonkey still counts yesterday\'s chores, so no reminder is sent. Pick a later time.</string>
+    <string name="reminder_signed_out">Reminders start when you are signed in.</string>
 </resources>

@@ -82,7 +82,7 @@ private fun Content(view: FamilyView) {
     ) {
         when (view) {
             is FamilyView.Family -> Family(view)
-            FamilyView.NotParent -> Big("This one is for parents")
+            FamilyView.NotParent -> Big("Parents: open ChoreMonkey and sign in with the admin PIN")
             FamilyView.SignedOut -> Big("Open ChoreMonkey to sign in")
             is FamilyView.Waiting -> Big(view.problem?.let(::words) ?: "Loading…")
         }
