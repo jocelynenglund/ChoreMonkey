@@ -3,6 +3,10 @@ name: Build and Deploy
 on:
   push:
     branches: [main]
+    # The Android app is built and installed by hand: a change only to it has nothing to deploy.
+    paths-ignore:
+      - 'android/**'
+      - '.github/workflows/android.yml'
   workflow_dispatch:
 
 env:
