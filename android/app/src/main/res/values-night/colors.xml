@@ -1,0 +1,12 @@
+<resources>
+    <color name="background">#211405</color>
+    <color name="ink">#FFF3CF</color>
+    <color name="card">#352210</color>
+    <color name="done">#48301A</color>
+    <color name="success">#7ED492</color>
+    <color name="on_success">#211405</color>
+    <color name="late">#FF8A70</color>
+    <color name="on_late">#211405</color>
+    <color name="ring">#A38650</color>
+    <color name="muted">#E0C993</color>
+</resources>
