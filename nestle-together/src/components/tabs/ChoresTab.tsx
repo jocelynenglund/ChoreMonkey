@@ -1,4 +1,3 @@
-import { ClipboardList } from 'lucide-react';
 import { ChoreCard } from '@/components/ChoreCard';
 import { AddChoreDialog } from '@/components/AddChoreDialog';
 import { MyChoresSection } from '@/components/MyChoresSection';
@@ -33,10 +32,7 @@ export function ChoresTab({
     <div>
       {/* My Chores header */}
       <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-2">
-          <ClipboardList className="w-5 h-5 text-primary" />
-          <h2 className="font-bold text-lg">My Chores</h2>
-        </div>
+        <h2 className="font-extrabold text-3xl">My Chores</h2>
         <AddChoreDialog onAdd={onAddChore} onSetRates={onSetChoreRates} />
       </div>
 
@@ -52,8 +48,8 @@ export function ChoresTab({
       {otherChores.length > 0 && (
         <div className="mt-8">
           <div className="flex items-center gap-2 mb-3">
-            <h3 className="font-semibold text-muted-foreground">📋 Other Chores</h3>
-            <span className="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-xs font-medium">
+            <h3 className="text-xl font-extrabold">📋 Other Chores</h3>
+            <span className="px-2 py-0.5 rounded-full bg-card text-card-foreground text-sm font-extrabold">
               {otherChores.length}
             </span>
           </div>
@@ -77,8 +73,8 @@ export function ChoresTab({
       {bonusChores.length > 0 && (
         <div className="mt-8">
           <div className="flex items-center gap-2 mb-3">
-            <h3 className="font-semibold text-amber-600">🌟 Bonus Chores</h3>
-            <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-xs font-medium">
+            <h3 className="text-xl font-extrabold">🌟 Bonus Chores</h3>
+            <span className="px-2 py-0.5 rounded-full bg-card text-card-foreground text-sm font-extrabold">
               {bonusChores.length}
             </span>
           </div>

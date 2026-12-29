@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useHouseholdStore } from '@/stores/householdStore';
 import type { MyChoresResponse } from '@/types/household';
-import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { MonkeyMark } from '@/components/MonkeyMark';
+import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { CheckCircle2, AlertTriangle, Clock, Sparkles, X } from 'lucide-react';
+import { Check, CheckCircle2, AlertTriangle, Clock, Sparkles, X } from 'lucide-react';
 import {
   Accordion,
   AccordionContent,
@@ -17,6 +17,8 @@ interface MyChoreSectionProps {
   memberId: string;
   onCompleteChore?: (choreId: string) => void;
 }
+
+const countBubble = 'grid h-[26px] min-w-[26px] place-items-center rounded-full px-2 text-[15px] font-extrabold';
 
 function formatCompletedTime(date: Date): string {
   const now = new Date();
@@ -82,143 +84,132 @@ export function MyChoresSection({ householdId, memberId, onCompleteChore }: MyCh
     <div className="space-y-4">
       {/* All Done Message */}
       {allDone && (
-        <Card className="border-green-200 bg-green-50">
-          <CardContent className="flex items-center gap-3 py-4">
-            <Sparkles className="h-6 w-6 text-green-600" />
-            <div>
-              <p className="font-medium text-green-800">All caught up! 🎉</p>
-              <p className="text-sm text-green-600">No pending or overdue chores</p>
-            </div>
-          </CardContent>
-        </Card>
+        <section className="flex items-center gap-3 rounded-3xl bg-success px-4 py-4 text-success-foreground">
+          <Sparkles className="h-6 w-6 shrink-0" />
+          <div>
+            <p className="font-display text-xl font-extrabold leading-tight">All caught up! 🎉</p>
+            <p className="text-sm font-semibold">No pending or overdue chores</p>
+          </div>
+        </section>
       )}
 
       {/* Overdue Section */}
       {hasOverdue && (
-        <Card className="border-red-200 bg-red-50">
-          <CardContent className="py-4">
-            <div className="flex items-center gap-2 mb-3">
-              <AlertTriangle className="h-5 w-5 text-red-600" />
-              <h3 className="font-semibold text-red-800">Overdue</h3>
-              <Badge variant="destructive" className="ml-auto">
-                {myChores.overdue?.length ?? 0}
-              </Badge>
-            </div>
-            <ul className="space-y-2">
-              {(myChores.overdue ?? []).map((chore) => (
-                <li
-                  key={`${chore.choreId}-${chore.periodKey}`}
-                  className="flex items-center justify-between p-3 bg-white rounded-md border border-red-200"
+        <section className="rounded-3xl bg-destructive px-4 py-3 text-destructive-foreground">
+          <div className="flex items-center gap-2 mb-2">
+            <AlertTriangle className="h-5 w-5" />
+            <h3 className="text-xl font-extrabold">Overdue</h3>
+            <span className={cn(countBubble, 'ml-auto bg-destructive-foreground text-destructive')}>
+              {myChores.overdue?.length ?? 0}
+            </span>
+          </div>
+          <ul className="space-y-2">
+            {(myChores.overdue ?? []).map((chore) => (
+              <li
+                key={`${chore.choreId}-${chore.periodKey}`}
+                className="flex items-center justify-between gap-2 rounded-2xl bg-card py-1 pl-3.5 pr-1 text-card-foreground"
+              >
+                <div
+                  className="flex min-h-12 min-w-0 flex-1 cursor-pointer flex-col justify-center leading-tight"
+                  onClick={() => onCompleteChore?.(chore.choreId)}
+                  title="Complete retroactively"
                 >
-                  <div 
-                    className="flex-1 cursor-pointer hover:text-red-700 transition-colors"
-                    onClick={() => onCompleteChore?.(chore.choreId)}
-                    title="Complete retroactively"
-                  >
-                    <span className="font-medium">{chore.displayName}</span>
-                    {chore.frequencyType && (
-                      <span className="text-xs text-muted-foreground ml-2">
-                        ({chore.frequencyType})
-                      </span>
-                    )}
-                    <span className="text-sm text-red-600 font-medium ml-2">
-                      • {chore.overduePeriod}
-                    </span>
-                  </div>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="text-muted-foreground hover:text-red-600 hover:bg-red-100"
-                    onClick={(e) => handleDidntDo(chore.choreId, chore.periodKey, e)}
-                    title="Didn't do - acknowledge and dismiss"
-                  >
-                    <X className="h-4 w-4 mr-1" />
-                    Didn't do
-                  </Button>
-                </li>
-              ))}
-            </ul>
-            <p className="text-xs text-red-600 mt-3">
-              Tap chore to complete retroactively, or "Didn't do" to dismiss
-            </p>
-          </CardContent>
-        </Card>
+                  <span className="text-base font-extrabold break-words">{chore.displayName}</span>
+                  <span className="text-sm font-bold text-destructive">
+                    {chore.frequencyType && `${chore.frequencyType}, `}
+                    {chore.overduePeriod}
+                  </span>
+                </div>
+                <Button
+                  variant="ghost"
+                  className="shrink-0 gap-1 rounded-xl bg-destructive-soft px-3 font-extrabold text-destructive-soft-foreground hover:bg-destructive-soft hover:text-destructive-soft-foreground"
+                  onClick={(e) => handleDidntDo(chore.choreId, chore.periodKey, e)}
+                  title="Didn't do - acknowledge and dismiss"
+                >
+                  <X />
+                  Didn't do
+                </Button>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-sm font-semibold leading-snug">
+            Tap chore to complete retroactively, or "Didn't do" to dismiss
+          </p>
+        </section>
       )}
 
       {/* Pending Section */}
       {hasPending && (
-        <Card>
-          <CardContent className="py-4">
-            <div className="flex items-center gap-2 mb-3">
-              <Clock className="h-5 w-5 text-amber-600" />
-              <h3 className="font-semibold">To Do</h3>
-              <Badge variant="secondary" className="ml-auto">
-                {myChores.pending?.length ?? 0}
-              </Badge>
-            </div>
-            <ul className="space-y-2">
-              {(myChores.pending ?? []).map((chore) => (
-                <li
-                  key={chore.choreId}
-                  className="flex items-center justify-between p-3 bg-muted/50 rounded-md cursor-pointer hover:bg-muted transition-colors"
-                  onClick={() => onCompleteChore?.(chore.choreId)}
-                >
-                  <div>
-                    <span className="font-medium">{chore.displayName}</span>
-                    {chore.frequencyType && (
-                      <span className="text-xs text-muted-foreground ml-2">
-                        ({chore.frequencyType})
-                      </span>
-                    )}
-                  </div>
-                  {chore.dueDescription && (
-                    <span className="text-sm text-muted-foreground">
-                      {chore.dueDescription}
+        <section className="rounded-3xl bg-card px-4 pb-1 pt-3 text-card-foreground shadow-card">
+          <div className="flex items-center gap-2 mb-1.5">
+            <Clock className="h-5 w-5" />
+            <h3 className="text-xl font-extrabold">To Do</h3>
+            <span className={cn(countBubble, 'ml-auto bg-highlight text-highlight-foreground')}>
+              {myChores.pending?.length ?? 0}
+            </span>
+          </div>
+          <ul>
+            {(myChores.pending ?? []).map((chore) => (
+              <li
+                key={chore.choreId}
+                className="flex min-h-14 cursor-pointer items-center gap-3 border-t-2 border-muted py-2"
+                onClick={() => onCompleteChore?.(chore.choreId)}
+              >
+                <span className="h-7 w-7 shrink-0 rounded-full border-[2.5px] border-input" aria-hidden="true" />
+                <div className="min-w-0 flex-1 leading-tight">
+                  <span className="text-base font-extrabold break-words">{chore.displayName}</span>
+                  {chore.frequencyType && (
+                    <span className="text-sm font-semibold text-muted-foreground ml-2">
+                      ({chore.frequencyType})
                     </span>
                   )}
-                </li>
-              ))}
-            </ul>
-          </CardContent>
-        </Card>
+                </div>
+                {chore.dueDescription && (
+                  <span className="shrink-0 text-sm font-bold text-muted-foreground">
+                    {chore.dueDescription}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       {/* Completed Section */}
       {hasCompleted && (
         <Accordion type="single" collapsible className="w-full">
-          <AccordionItem value="completed" className="border rounded-lg">
-            <AccordionTrigger className="px-4 hover:no-underline">
+          <AccordionItem value="completed" className="rounded-3xl border-0 bg-success text-success-foreground">
+            <AccordionTrigger className="min-h-14 px-4 py-3 hover:no-underline">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-5 w-5 text-green-600" />
-                <span className="font-semibold">Completed</span>
-                <Badge variant="secondary" className="ml-2 bg-green-100 text-green-700">
+                <CheckCircle2 className="h-5 w-5" />
+                <span className="font-display text-xl font-extrabold">Completed</span>
+                <span className={cn(countBubble, 'bg-success-foreground text-success')}>
                   {myChores.completed?.length ?? 0}
-                </Badge>
+                </span>
               </div>
             </AccordionTrigger>
-            <AccordionContent className="px-4 pb-4">
+            <AccordionContent className="px-4 pb-3">
               <ul className="space-y-2">
                 {(myChores.completed ?? []).map((chore) => (
-                  <li
-                    key={chore.choreId}
-                    className="flex items-center justify-between p-2 text-sm"
-                  >
-                    <span className="text-muted-foreground line-through">
+                  <li key={chore.choreId} className="flex min-h-11 items-center gap-3">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-highlight text-highlight-foreground">
+                      <Check className="h-5 w-5" strokeWidth={3.5} />
+                    </span>
+                    <span className="min-w-0 flex-1 text-base font-extrabold leading-tight break-words">
                       {chore.displayName}
                       {chore.completedByName && (
-                        <span className="ml-2 text-xs not-line-through text-muted-foreground/70">
-                          ✓ {chore.completedByName}
-                        </span>
+                        <span className="ml-2 text-sm font-semibold">✓ {chore.completedByName}</span>
                       )}
                     </span>
-                    <span className="text-xs text-muted-foreground">
-                      {chore.completedAt instanceof Date 
+                    <span className="shrink-0 text-sm font-bold">
+                      {chore.completedAt instanceof Date
                         ? formatCompletedTime(chore.completedAt)
                         : ''}
                     </span>
                   </li>
                 ))}
               </ul>
+              <MonkeyMark className="ml-auto -mb-3 mt-1 block h-24 w-24" />
             </AccordionContent>
           </AccordionItem>
         </Accordion>
