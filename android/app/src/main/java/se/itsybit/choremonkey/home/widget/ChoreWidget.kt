@@ -1,6 +1,7 @@
 package se.itsybit.choremonkey.home.widget
 
 import android.content.Context
+import android.content.res.Configuration
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -27,6 +28,7 @@ import androidx.glance.appwidget.lazy.items
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
 import androidx.glance.color.ColorProvider
+import androidx.glance.unit.ColorProvider as UnitColorProvider
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
 import androidx.glance.layout.Column
@@ -66,11 +68,24 @@ class ChoreWidget : GlanceAppWidget() {
     }
 }
 
-// The same colours as res/values*/colors.xml, for text and tints.
-internal val Ink = ColorProvider(day = Color(0xFF2E1905), night = Color(0xFFFFF3CF))
-internal val OnSuccess = ColorProvider(day = Color(0xFFFFFFFF), night = Color(0xFF211405))
-internal val OnLate = ColorProvider(day = Color(0xFFFFFFFF), night = Color(0xFF211405))
-internal val Alert = ColorProvider(day = Color(0xFFBE2D17), night = Color(0xFFFF8A70))
+// The widgets' colours are all in res/values*/colors.xml: day from values, night from values-night.
+internal val Ink @Composable get() = widgetColor(R.color.ink)
+internal val OnSuccess @Composable get() = widgetColor(R.color.on_success)
+internal val OnLate @Composable get() = widgetColor(R.color.on_late)
+internal val Alert @Composable get() = widgetColor(R.color.late)
+internal val Success @Composable get() = widgetColor(R.color.success)
+
+/** Both readings of a colour, so that the home screen can switch without the app drawing again. */
+@Composable
+internal fun widgetColor(id: Int): UnitColorProvider {
+    val context = LocalContext.current
+    fun read(night: Int): Color {
+        val configuration = Configuration(context.resources.configuration)
+        configuration.uiMode = (configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or night
+        return Color(context.createConfigurationContext(configuration).getColor(id))
+    }
+    return ColorProvider(day = read(Configuration.UI_MODE_NIGHT_NO), night = read(Configuration.UI_MODE_NIGHT_YES))
+}
 
 internal val openApp: Action = actionStartActivity<MainActivity>()
 private val openHousehold: Action =
@@ -107,7 +122,7 @@ internal fun Big(text: String, heading: Boolean = false) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Image(ImageProvider(R.drawable.ic_monkey), contentDescription = null, modifier = GlanceModifier.size(monkey.dp))
+        Image(ImageProvider(R.drawable.monkey), contentDescription = null, modifier = GlanceModifier.size(monkey.dp))
         Spacer(GlanceModifier.height(6.dp))
         if (heading) {
             Image(
@@ -122,13 +137,13 @@ internal fun Big(text: String, heading: Boolean = false) {
 }
 
 @Composable
-internal fun Header(title: String, subtitle: String?) {
+internal fun Header(title: String, subtitle: String?, compact: Boolean = false) {
     val context = LocalContext.current
     Row(
-        modifier = GlanceModifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, bottom = 10.dp).clickable(openApp),
+        modifier = GlanceModifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, bottom = if (compact) 6.dp else 10.dp).clickable(openApp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Image(ImageProvider(R.drawable.ic_monkey), contentDescription = "ChoreMonkey", modifier = GlanceModifier.size(52.dp))
+        Image(ImageProvider(R.drawable.monkey), contentDescription = "ChoreMonkey", modifier = GlanceModifier.size(if (compact) 44.dp else 52.dp))
         Spacer(GlanceModifier.width(10.dp))
         Column {
             Image(

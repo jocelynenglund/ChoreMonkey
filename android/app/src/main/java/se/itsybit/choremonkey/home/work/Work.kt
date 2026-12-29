@@ -97,6 +97,7 @@ class RefreshWorker(context: Context, params: WorkerParameters) : CoroutineWorke
         val app = applicationContext.app
         app.engine.flush() // anything left from a run that was stopped
         app.engine.refresh()
+        if (app.store.readReminder().on) app.reminderCheck.readPauses()
         ChoreWidget().updateAll(app)
         refreshFamily(app)
         return Result.success()

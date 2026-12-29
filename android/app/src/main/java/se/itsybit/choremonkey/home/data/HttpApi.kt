@@ -9,19 +9,22 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import se.itsybit.choremonkey.home.core.ApiActivity
 import se.itsybit.choremonkey.home.core.ApiException
+import se.itsybit.choremonkey.home.core.ApiListedChore
 import se.itsybit.choremonkey.home.core.ApiMember
 import se.itsybit.choremonkey.home.core.ApiPayPeriod
 import se.itsybit.choremonkey.home.core.ChoreService
 import se.itsybit.choremonkey.home.core.FamilyService
 import se.itsybit.choremonkey.home.core.MyChores
 import se.itsybit.choremonkey.home.core.PayService
+import se.itsybit.choremonkey.home.core.ReminderService
 import se.itsybit.choremonkey.home.core.Session
 
 /** The ChoreMonkey API, the same endpoints the web app uses. */
-class HttpApi(private val baseUrl: String) : ChoreService, FamilyService, PayService {
+class HttpApi(private val baseUrl: String) : ChoreService, FamilyService, PayService, ReminderService {
     private val json = Json { ignoreUnknownKeys = true }
 
     @Serializable private data class Members(val members: List<ApiMember>)
+    @Serializable private data class Chores(val chores: List<ApiListedChore>)
     @Serializable private data class Activities(val activities: List<ApiActivity>)
 
     override suspend fun myChores(session: Session): MyChores =
@@ -29,6 +32,9 @@ class HttpApi(private val baseUrl: String) : ChoreService, FamilyService, PaySer
 
     override suspend fun memberName(session: Session): String? =
         members(session.householdId).firstOrNull { it.memberId == session.memberId }?.nickname
+
+    override suspend fun chores(householdId: String): List<ApiListedChore> =
+        json.decodeFromString<Chores>(request("households/$householdId/chores")).chores
 
     override suspend fun members(householdId: String): List<ApiMember> =
         json.decodeFromString<Members>(request("households/$householdId/members")).members

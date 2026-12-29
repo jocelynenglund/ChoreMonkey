@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/reminder_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityHeading="true"
+            android:fontFamily="@font/baloo_extrabold"
+            android:text="@string/reminders"
+            android:textColor="@color/ink"
+            android:textSize="28sp" />
+
+        <Switch
+            android:id="@+id/reminder_on"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:minHeight="56dp"
+            android:fontFamily="@font/nunito_bold"
+            android:text="@string/reminder_switch"
+            android:textColor="@color/ink"
+            android:textSize="18sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/nunito_bold"
+            android:text="@string/reminder_about"
+            android:textColor="@color/muted"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/reminder_time"
+            style="@style/PrimaryButton" />
+
+        <TextView
+            android:id="@+id/reminder_early" 
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/nunito_bold"
+            android:text="@string/reminder_early"
+            android:textColor="@color/late"
+            android:textSize="16sp"
+            android:visibility="gone"  />
+
+        <TextView
+            android:id="@+id/reminder_signed_out" 
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/nunito_bold"
+            android:text="@string/reminder_signed_out"
+            android:textColor="@color/muted"
+            android:textSize="16sp"
+            android:visibility="gone"  />
+
+        <LinearLayout
+            android:id="@+id/reminder_blocked_box"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/nunito_bold"
+            android:text="@string/reminder_blocked"
+            android:textColor="@color/late"
+            android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/reminder_open_settings"
+                style="@style/QuietLink"
+                android:text="@string/reminder_open_settings"
+                android:textColor="@color/ink" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:accessibilityHeading="true"
+            android:fontFamily="@font/baloo_extrabold"
+            android:text="@string/reminder_sound"
+            android:textColor="@color/ink"
+            android:textSize="22sp" />
+
+        <LinearLayout style="@style/ReminderRow">
+
+            <RadioButton
+                android:id="@+id/sound_monkey"
+                style="@style/ReminderChoice"
+                android:text="@string/sound_monkey" />
+
+            <Button
+                android:id="@+id/play_monkey"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:fontFamily="@font/nunito_bold"
+                android:text="@string/play"
+                android:textAllCaps="false"
+                android:textColor="@color/ink" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/ReminderRow">
+
+            <RadioButton
+                android:id="@+id/sound_boing"
+                style="@style/ReminderChoice"
+                android:text="@string/sound_boing" />
+
+            <Button
+                android:id="@+id/play_boing"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:fontFamily="@font/nunito_bold"
+                android:text="@string/play"
+                android:textAllCaps="false"
+                android:textColor="@color/ink" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/ReminderRow">
+
+            <RadioButton
+                android:id="@+id/sound_drum"
+                style="@style/ReminderChoice"
+                android:text="@string/sound_drum" />
+
+            <Button
+                android:id="@+id/play_drum"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:fontFamily="@font/nunito_bold"
+                android:text="@string/play"
+                android:textAllCaps="false"
+                android:textColor="@color/ink" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/reminder_silent" 
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/nunito_bold"
+            android:text="@string/reminder_silent"
+            android:textColor="@color/muted"
+            android:textSize="16sp"
+            android:visibility="gone"  />
+    </LinearLayout>
+</ScrollView>

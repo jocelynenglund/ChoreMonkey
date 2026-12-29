@@ -9,4 +9,5 @@
     <color name="on_late">#211405</color>
     <color name="ring">#A38650</color>
     <color name="muted">#E0C993</color>
+    <color name="divider">#22FFF3CF</color>
 </resources>

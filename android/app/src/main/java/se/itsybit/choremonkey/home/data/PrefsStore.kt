@@ -7,11 +7,13 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import se.itsybit.choremonkey.home.core.Reminder
+import se.itsybit.choremonkey.home.core.ReminderStore
 import se.itsybit.choremonkey.home.core.StateStore
 import se.itsybit.choremonkey.home.core.WidgetState
 
 /** The widget's state and the family's short name, on this device. */
-class PrefsStore(private val prefs: SharedPreferences) : StateStore {
+class PrefsStore(private val prefs: SharedPreferences) : StateStore, ReminderStore {
     constructor(context: Context) : this(context.getSharedPreferences("choremonkey", Context.MODE_PRIVATE))
 
     private val json = Json { ignoreUnknownKeys = true }
@@ -29,6 +31,28 @@ class PrefsStore(private val prefs: SharedPreferences) : StateStore {
             flow.value = next
         }
         return next
+    }
+
+    /** Kept apart from the widgets' state, so signing out does not forget what the phone chose. */
+    private var reminder: Reminder = loadReminder()
+
+    @Synchronized
+    override fun readReminder(): Reminder = reminder
+
+    @Synchronized
+    override fun updateReminder(change: (Reminder) -> Reminder): Reminder {
+        val next = change(reminder)
+        if (next != reminder) {
+            prefs.edit().putString(REMINDER, json.encodeToString(next)).commit()
+            reminder = next
+        }
+        return next
+    }
+
+    private fun loadReminder(): Reminder = try {
+        prefs.getString(REMINDER, null)?.let { json.decodeFromString<Reminder>(it) } ?: Reminder()
+    } catch (e: SerializationException) {
+        Reminder()
     }
 
     /** Set while pay may be on the home screen. */
@@ -66,5 +90,6 @@ class PrefsStore(private val prefs: SharedPreferences) : StateStore {
         const val STATE = "state"
         const val FAMILY = "family"
         const val PAY_UP = "pay_up"
+        const val REMINDER = "reminder"
     }
 }

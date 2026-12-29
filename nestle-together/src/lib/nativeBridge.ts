@@ -23,6 +23,8 @@ interface SessionStore {
 declare global {
   interface Window {
     ChoreMonkeyApp?: NativeApp;
+    /** Only in app versions with a daily reminder. */
+    ChoreMonkeyReminders?: NativeApp;
   }
 }
 

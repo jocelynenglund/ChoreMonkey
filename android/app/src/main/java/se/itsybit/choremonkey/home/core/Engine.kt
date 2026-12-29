@@ -25,6 +25,9 @@ class Engine(private val store: StateStore, private val api: ChoreService, priva
     /** One request to the API at a time, so a tap is never sent twice at once. */
     private val network = Mutex()
 
+    /** Runs [block] while no send or refresh is under way. */
+    suspend fun <T> alone(block: suspend () -> T): T = network.withLock { block() }
+
     /** True when the tap started the five seconds. */
     fun tap(choreId: String): Boolean {
         var started = false

@@ -121,9 +121,13 @@ The API only accepts browser requests from known addresses, so for the site to w
 A release build needs a signing key of your own, given as environment variables or in `android/keystore.properties` (ignored by git): `UPLOAD_KEYSTORE_PATH`, `UPLOAD_KEYSTORE_PASSWORD`, `UPLOAD_KEY_ALIAS`, `UPLOAD_KEY_PASSWORD`.
 
 ```bash
-./gradlew assembleRelease -PversionCode=3 -PversionName=1.2   # app/build/outputs/apk/release/
+./gradlew assembleRelease -PversionCode=5 -PversionName=1.3   # app/build/outputs/apk/release/
 ```
 
 Copy the APK to the phone and open it, or run `adb install -r app-release.apk`. Android asks you to allow installing from that source. To update, build with a higher `versionCode` and the same key; the phone keeps its data. Then hold a finger on the home screen, choose Widgets, and add ChoreMonkey.
+
+### The reminder
+
+Once somebody has signed in, the app asks if they want a reminder. It is one notification a day, 16:00 unless changed, with the chores that are due today and not done: daily ones, named-day ones on their days, and weekly ones on Sunday (the week runs Monday to Sunday, in UTC). Bonus, paused and missed chores are left out, and so are "every N days" and one-time chores, whose day the API does not give. Time, sound and on/off are under "Reminders" in the profile dialog or the launcher shortcut. The alarm is inexact, so it can come some minutes late; a phone that was off shows it only within 3 hours.
 
 For family links (`/h/your-family`) to open in the app without asking, the site's `/.well-known/assetlinks.json` must list the fingerprint of the key that signed the APK. With your own key, change `nestle-together/public/.well-known/assetlinks.json`.

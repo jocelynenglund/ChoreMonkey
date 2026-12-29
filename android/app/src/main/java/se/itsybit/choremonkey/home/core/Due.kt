@@ -10,15 +10,17 @@ import java.time.LocalDate
 fun due(description: String?, now: Long): String? = when {
     description == null -> null
     description == "today" || description == "this week" || description.startsWith("every ") -> description
-    description.startsWith("on ") -> nextDay(description.removePrefix("on ").split(","), LocalDate.parse(Decisions.day(now)).dayOfWeek)
+    description.startsWith("on ") -> nextDay(namedDays(description.removePrefix("on ")), LocalDate.parse(Decisions.day(now)).dayOfWeek)
     else -> null
 }
 
-private fun nextDay(names: List<String>, today: DayOfWeek): String? {
-    val days = names.mapNotNull { name ->
-        val start = name.trim().take(3)
-        DayOfWeek.entries.firstOrNull { start.length == 3 && it.name.startsWith(start, ignoreCase = true) }
-    }
+/** The days named in "monday, thursday"; what is not a day is left out. */
+internal fun namedDays(names: String): List<DayOfWeek> = names.split(",").mapNotNull { name ->
+    val start = name.trim().take(3)
+    DayOfWeek.entries.firstOrNull { start.length == 3 && it.name.startsWith(start, ignoreCase = true) }
+}
+
+private fun nextDay(days: List<DayOfWeek>, today: DayOfWeek): String? {
     if (days.isEmpty()) return null
     // A weekly chore can still be done after its day, until the week is over.
     val next = days.filter { it >= today }.minOrNull() ?: return "this week"

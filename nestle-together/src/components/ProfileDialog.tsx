@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { User, Pencil, X, Wallet } from 'lucide-react';
+import { User, Pencil, X, Wallet, Bell } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -98,6 +98,21 @@ export function ProfileDialog({
             >
               <Wallet className="w-4 h-4" />
               My Allowance
+            </Button>
+          )}
+
+          {/* The Android app's own reminder settings */}
+          {window.ChoreMonkeyReminders && (
+            <Button
+              variant="outline"
+              className="w-full gap-2"
+              onClick={() => {
+                onOpenChange(false);
+                window.ChoreMonkeyReminders?.postMessage('open');
+              }}
+            >
+              <Bell className="w-4 h-4" />
+              Reminders
             </Button>
           )}
 
