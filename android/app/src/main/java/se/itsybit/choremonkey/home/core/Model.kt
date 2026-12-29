@@ -11,7 +11,7 @@ data class Session(val householdId: String, val memberId: String)
 enum class Kind { OVERDUE, TODO, DONE }
 
 @Serializable
-data class Row(val choreId: String, val title: String, val kind: Kind, val period: String? = null) {
+data class Row(val choreId: String, val title: String, val kind: Kind, val period: String? = null, val due: String? = null) {
     /** A chore can be both missed last time and due now, so the id alone does not name a row. */
     val key: String get() = (if (kind == Kind.OVERDUE) "late:" else "now:") + choreId
 }
@@ -40,7 +40,7 @@ data class WidgetState(
 // The API's my-chores answer. isOptional has no default on purpose: an API that does not say
 // which chores are bonus chores must not get one of them ticked.
 @Serializable
-data class ApiChore(val choreId: String, val displayName: String, val isOptional: Boolean)
+data class ApiChore(val choreId: String, val displayName: String, val isOptional: Boolean, val dueDescription: String? = null)
 
 @Serializable
 data class ApiOverdue(val choreId: String, val displayName: String, val overduePeriod: String)

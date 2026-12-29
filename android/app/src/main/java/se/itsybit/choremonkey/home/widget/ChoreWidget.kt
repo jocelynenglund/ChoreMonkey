@@ -193,9 +193,10 @@ private fun Chore(row: RowView) {
             Text(row.title, style = style(18, ink), maxLines = 2)
             row.note?.let { Text(words(it), style = style(13, Alert)) }
         }
-        if (row.look == Look.LATE && row.period != null) {
+        val time = if (row.look == Look.LATE) row.period else row.due
+        if (time != null) {
             Spacer(GlanceModifier.width(8.dp))
-            Text(row.period, style = style(14, ink))
+            Text(time, style = style(14, ink))
         }
         if (row.look == Look.UNDOABLE) {
             Text(

@@ -8,7 +8,7 @@ object Fixtures {
     /** 2027-01-04 10:00:00 UTC */
     const val NOW = 1_799_056_800_000L
 
-    fun chore(id: String, title: String = id, bonus: Boolean = false) = ApiChore(id, title, bonus)
+    fun chore(id: String, title: String = id, bonus: Boolean = false, due: String? = null) = ApiChore(id, title, bonus, due)
     fun late(id: String, title: String = id, period: String = "yesterday") = ApiOverdue(id, title, period)
 
     fun chores(

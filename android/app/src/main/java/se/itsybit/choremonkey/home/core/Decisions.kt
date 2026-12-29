@@ -39,7 +39,7 @@ object Decisions {
 
     fun refreshed(state: WidgetState, chores: MyChores, name: String?, now: Long): WidgetState {
         val fresh = chores.overdue.map { Row(it.choreId, it.displayName, Kind.OVERDUE, it.overduePeriod) } +
-            chores.pending.filterNot { it.isOptional }.map { Row(it.choreId, it.displayName, Kind.TODO) } +
+            chores.pending.filterNot { it.isOptional }.map { Row(it.choreId, it.displayName, Kind.TODO, due = it.dueDescription) } +
             chores.completed.filterNot { it.isOptional }.map { Row(it.choreId, it.displayName, Kind.DONE) }
         val inUse = state.pending.isNotEmpty() || now - state.lastTapAt < KEEP_ORDER_MS
         val rows = if (inUse) inPlace(state.rows, fresh) else fresh

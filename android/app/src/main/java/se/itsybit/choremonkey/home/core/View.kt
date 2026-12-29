@@ -9,6 +9,8 @@ data class RowView(
     val look: Look,
     val period: String? = null,
     val note: Problem? = null,
+    /** When it is due, only while it is still to do. */
+    val due: String? = null,
 )
 
 /** What the widget shows. */
@@ -39,7 +41,7 @@ fun view(state: WidgetState, now: Long): WidgetView {
             else -> Look.UNDOABLE
         }
         val note = if (look == Look.TODO) state.problems[row.choreId] else null
-        RowView(row.key, row.choreId, row.title, look, row.period, note)
+        RowView(row.key, row.choreId, row.title, look, row.period, note, if (look == Look.TODO) due(row.due, now) else null)
     }
     return WidgetView.Chores(state.name, rows.count { it.look == Look.LATE || it.look == Look.TODO }, rows)
 }
