@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "se.itsybit.choremonkey.home",
+      "sha256_cert_fingerprints": [
+        "B6:9E:35:9F:36:DE:9D:BA:68:3F:B5:5D:87:BA:D1:D1:8B:BF:58:6D:96:39:65:16:16:5E:0E:A7:D6:A5:AC:CB"
+      ]
+    }
+  }
+]
