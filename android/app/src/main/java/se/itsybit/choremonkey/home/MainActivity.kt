@@ -26,7 +26,6 @@ import androidx.core.graphics.drawable.IconCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.glance.action.ActionParameters
-import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -43,7 +42,6 @@ import kotlinx.coroutines.withContext
 import se.itsybit.choremonkey.home.core.ApiException
 import se.itsybit.choremonkey.home.core.parseFamily
 import se.itsybit.choremonkey.home.core.parseSessionMessage
-import se.itsybit.choremonkey.home.widget.ChoreWidget
 import se.itsybit.choremonkey.home.work.Work
 
 /** The ChoreMonkey site in a WebView, after asking once which family this is. */
@@ -112,6 +110,8 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         Work.refresh(this)
+        app.payslip.hide()
+        lifecycleScope.launch { app.redrawPayslip() }
         if (!askingFamily) checkReachable()
     }
 
@@ -176,10 +176,16 @@ class MainActivity : ComponentActivity() {
                 val news = parseSessionMessage(message.data ?: return@addWebMessageListener) ?: return@addWebMessageListener
                 if (app.engine.signedIn(news.session)) {
                     Work.refresh(this)
-                    lifecycleScope.launch { ChoreWidget().updateAll(applicationContext) }
+                    sessionChanged()
                 }
             }
         }
+    }
+
+    /** Somebody else now: the pay goes away and every widget is drawn again. */
+    private fun sessionChanged() {
+        app.payslip.hide()
+        lifecycleScope.launch { app.redrawWidgets() }
     }
 
     private fun sameOrigin(url: Uri): Boolean =
@@ -270,7 +276,7 @@ class MainActivity : ComponentActivity() {
             return
         }
         app.engine.signedIn(null)
-        lifecycleScope.launch { ChoreWidget().updateAll(applicationContext) }
+        sessionChanged()
         forgetHistory = true
         val onSite = web.url?.let { sameOrigin(Uri.parse(it)) } == true
         if (onSite) {
