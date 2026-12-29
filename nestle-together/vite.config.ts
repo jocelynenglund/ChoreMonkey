@@ -20,6 +20,7 @@ export default defineConfig(({ mode }) => ({
       registerType: "autoUpdate",
       includeAssets: [
         "favicon.ico",
+        "favicon.svg",
         "apple-touch-icon.png",
         "logo.jpg",
         "og-image.jpg",
@@ -28,13 +29,13 @@ export default defineConfig(({ mode }) => ({
       manifest: {
         name: "ChoreMonkey",
         short_name: "ChoreMonkey",
-        description: "Make chores fun! Simple household task management for families.",
+        description: "Chores aren't fun. Payday is. Household chores and allowance for families.",
         start_url: "/",
         scope: "/",
         display: "standalone",
         orientation: "portrait",
-        background_color: "#F9F6F1",
-        theme_color: "#86592D",
+        background_color: "#FFD12B",
+        theme_color: "#FFD12B",
         categories: ["productivity", "lifestyle"],
         icons: [
           {
