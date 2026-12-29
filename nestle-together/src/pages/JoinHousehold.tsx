@@ -1,3 +1,4 @@
+import { MonkeyMark } from '@/components/MonkeyMark';
 import { useState, useEffect } from 'react';
 import { useNavigate, Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Users } from 'lucide-react';
@@ -75,15 +76,15 @@ export default function JoinHousehold() {
         <div className="w-full max-w-md animate-slide-up">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground mb-8 transition-colors"
+            className="inline-flex min-h-11 items-center gap-2 font-bold hover:underline mb-6"
           >
             <ArrowLeft className="w-4 h-4" />
             Back
           </Link>
 
           <div className="card-elevated p-8">
-            <div className="w-14 h-14 rounded-2xl bg-accent/20 flex items-center justify-center mb-6">
-              <Users className="w-7 h-7 text-accent" />
+            <div className="w-14 h-14 rounded-2xl bg-highlight text-highlight-foreground flex items-center justify-center mb-6">
+              <Users className="w-7 h-7" />
             </div>
             <h1 className="text-2xl font-bold mb-2">Join a Household</h1>
             <p className="text-muted-foreground mb-6">
@@ -103,16 +104,14 @@ export default function JoinHousehold() {
       <div className="w-full max-w-md animate-slide-up">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground mb-8 transition-colors"
+          className="inline-flex min-h-11 items-center gap-2 font-bold hover:underline mb-6"
         >
           <ArrowLeft className="w-4 h-4" />
           Back
         </Link>
 
         <div className="card-elevated p-8">
-          <div className="w-14 h-14 rounded-2xl gradient-monkey flex items-center justify-center mb-6">
-            <span className="text-2xl">🐵</span>
-          </div>
+          <MonkeyMark className="-ml-2 mb-4 h-20 w-20" />
           <h1 className="text-2xl font-bold mb-2">Welcome!</h1>
           <p className="text-muted-foreground mb-6">
             You're joining{' '}

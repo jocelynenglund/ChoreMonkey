@@ -42,17 +42,17 @@ function formatTimeAgo(dateString: string): string {
 function getActivityIcon(type: string) {
   switch (type) {
     case 'completion':
-      return <CheckCircle2 className="h-4 w-4 text-green-500" />;
+      return <CheckCircle2 className="h-4 w-4 text-success" />;
     case 'assignment':
-      return <Users className="h-4 w-4 text-blue-500" />;
+      return <Users className="h-4 w-4 text-foreground" />;
     case 'nickname_change':
-      return <PenLine className="h-4 w-4 text-purple-500" />;
+      return <PenLine className="h-4 w-4 text-foreground" />;
     case 'status_change':
-      return <MessageSquare className="h-4 w-4 text-orange-500" />;
+      return <MessageSquare className="h-4 w-4 text-foreground" />;
     case 'member_joined':
-      return <UserPlus className="h-4 w-4 text-teal-500" />;
+      return <UserPlus className="h-4 w-4 text-success" />;
     case 'member_removed':
-      return <UserMinus className="h-4 w-4 text-red-500" />;
+      return <UserMinus className="h-4 w-4 text-destructive" />;
     case 'chore_created':
       return <Plus className="h-4 w-4 text-primary" />;
     default:
@@ -85,7 +85,7 @@ export function CompletionTimeline({ householdId }: CompletionTimelineProps) {
 
   if (isLoading) {
     return (
-      <div className="rounded-lg border bg-card p-4">
+      <div className="rounded-3xl bg-card text-card-foreground shadow-card p-4">
         <p className="text-muted-foreground text-sm">Loading activity...</p>
       </div>
     );
@@ -93,7 +93,7 @@ export function CompletionTimeline({ householdId }: CompletionTimelineProps) {
 
   if (!activities || activities.length === 0) {
     return (
-      <div className="rounded-lg border bg-card p-4 flex items-center gap-2">
+      <div className="rounded-3xl bg-card text-card-foreground shadow-card p-4 flex items-center gap-2">
         <Clock className="h-5 w-5 text-muted-foreground" />
         <p className="text-sm text-muted-foreground">No recent activity</p>
       </div>
@@ -101,9 +101,9 @@ export function CompletionTimeline({ householdId }: CompletionTimelineProps) {
   }
 
   return (
-    <div className="rounded-lg border bg-card">
+    <div className="rounded-3xl bg-card text-card-foreground shadow-card">
       <div className="p-4 border-b">
-        <h3 className="font-semibold flex items-center gap-2">
+        <h3 className="text-xl font-extrabold flex items-center gap-2">
           <Clock className="h-5 w-5 text-primary" />
           Activity — Last 60 Days
         </h3>

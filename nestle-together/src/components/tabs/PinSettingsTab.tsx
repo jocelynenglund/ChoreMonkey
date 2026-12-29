@@ -100,7 +100,7 @@ export function PinSettingsTab({ householdId }: PinSettingsTabProps) {
   return (
     <div className="space-y-8">
       {message && (
-        <p className={`text-sm ${message.type === 'success' ? 'text-green-600' : 'text-destructive'}`}>
+        <p className={`text-sm ${message.type === 'success' ? 'text-success' : 'text-destructive'}`}>
           {message.text}
         </p>
       )}
@@ -128,7 +128,7 @@ export function PinSettingsTab({ householdId }: PinSettingsTabProps) {
           {paydaySaving ? 'Saving...' : 'Save Payday'}
         </Button>
         {paydayMessage && (
-          <p className={`text-sm ${paydayMessage.type === 'success' ? 'text-green-600' : 'text-destructive'}`}>
+          <p className={`text-sm ${paydayMessage.type === 'success' ? 'text-success' : 'text-destructive'}`}>
             {paydayMessage.text}
           </p>
         )}

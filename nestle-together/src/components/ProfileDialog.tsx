@@ -128,7 +128,7 @@ export function ProfileDialog({
                   variant="ghost"
                   size="sm"
                   onClick={() => setStatus('')}
-                  className="h-6 px-2 text-xs text-muted-foreground hover:text-destructive"
+                  className="h-11 px-3 text-xs text-muted-foreground hover:text-destructive"
                 >
                   <X className="w-3 h-3 mr-1" />
                   Clear
@@ -140,7 +140,7 @@ export function ProfileDialog({
               value={status}
               onChange={(e) => setStatus(e.target.value)}
               placeholder="What's on your mind?"
-              className="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 resize-none"
+              className="flex min-h-[80px] w-full rounded-xl border border-input bg-card px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 resize-none"
               maxLength={200}
               rows={3}
             />
@@ -151,7 +151,7 @@ export function ProfileDialog({
 
           {/* Message */}
           {message && (
-            <p className={`text-sm text-center ${message.type === 'success' ? 'text-green-600' : 'text-destructive'}`}>
+            <p className={`text-sm text-center ${message.type === 'success' ? 'text-success' : 'text-destructive'}`}>
               {message.text}
             </p>
           )}

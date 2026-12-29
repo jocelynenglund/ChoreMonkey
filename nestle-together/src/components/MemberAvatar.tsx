@@ -30,7 +30,7 @@ export function MemberAvatar({
   return (
     <div
       className={cn(
-        'rounded-full flex items-center justify-center font-bold text-white shadow-sm',
+        'rounded-full flex items-center justify-center font-bold text-white shadow-sm shrink-0',
         sizeClasses[size],
         className
       )}

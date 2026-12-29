@@ -64,8 +64,8 @@ export function CompleteChoreDialog({
 
         {chore && (
           <div className="space-y-4 mt-2">
-            <div className="p-3 rounded-lg bg-muted">
-              <p className="font-medium">{chore.displayName}</p>
+            <div className="p-3 rounded-2xl bg-muted">
+              <p className="font-extrabold">{chore.displayName}</p>
               {chore.description && (
                 <p className="text-sm text-muted-foreground mt-1">
                   {chore.description}

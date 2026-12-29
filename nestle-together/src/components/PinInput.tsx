@@ -84,7 +84,7 @@ export function PinInput({
           onFocus={(e) => e.target.select()}
           disabled={disabled}
           className={cn(
-            'w-14 h-16 text-center text-2xl font-bold rounded-xl border-2 bg-card transition-all duration-200 outline-none',
+            'w-14 h-16 text-center font-display text-3xl font-extrabold rounded-2xl border-2 bg-card text-card-foreground transition-all duration-200 outline-none',
             error
               ? 'border-destructive bg-destructive/5 animate-shake'
               : 'border-input focus:border-primary focus:ring-2 focus:ring-primary/20',

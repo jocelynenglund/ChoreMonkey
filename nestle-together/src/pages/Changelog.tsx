@@ -36,19 +36,19 @@ export default function Changelog() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="border-b">
+      <header>
         <div className="max-w-2xl mx-auto px-4 py-4 flex items-center gap-3">
-          <Link to="/">
-            <Button variant="ghost" size="icon" aria-label="Back to home">
+          <Button asChild variant="ghost" size="icon">
+            <Link to="/" aria-label="Back to home">
               <ArrowLeft className="w-5 h-5" />
-            </Button>
-          </Link>
+            </Link>
+          </Button>
           <div className="flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-primary" />
-            <h1 className="text-xl font-semibold">What's New</h1>
+            <Sparkles className="w-5 h-5" />
+            <h1 className="text-2xl font-extrabold">What's New</h1>
           </div>
         </div>
-        <div className="max-w-2xl mx-auto px-4 pb-3 flex flex-wrap gap-3 text-xs text-muted-foreground">
+        <div className="max-w-2xl mx-auto px-4 pb-3 flex flex-wrap gap-3 text-xs font-semibold text-muted-foreground">
           <div
             className="flex items-center gap-1.5"
             title={`SHA: ${frontendVersion.gitSha}\nBuilt: ${frontendVersion.buildTime}`}

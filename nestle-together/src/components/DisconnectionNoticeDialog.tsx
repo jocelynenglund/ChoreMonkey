@@ -102,7 +102,7 @@ export function DisconnectionNoticeDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <div className="rounded-lg border border-border bg-muted/40 p-3">
+        <div className="rounded-2xl bg-muted p-3">
           <p className="text-xs font-medium text-muted-foreground mb-2">
             Complete an obligatory chore to restore service:
           </p>

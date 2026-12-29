@@ -37,7 +37,7 @@ export function OverdueAccordion({ householdId }: OverdueAccordionProps) {
 
   if (isLoading) {
     return (
-      <div className="rounded-lg border bg-card p-4">
+      <div className="rounded-3xl bg-card text-card-foreground shadow-card p-4">
         <p className="text-muted-foreground text-sm">Loading overdue chores...</p>
       </div>
     );
@@ -47,23 +47,23 @@ export function OverdueAccordion({ householdId }: OverdueAccordionProps) {
 
   if (!hasAnyOverdue) {
     return (
-      <div className="rounded-lg border bg-card p-4 flex items-center gap-2">
-        <CheckCircle2 className="h-5 w-5 text-green-500" />
-        <p className="text-sm font-medium text-green-700">Everyone is caught up! 🎉</p>
+      <div className="rounded-3xl bg-card text-card-foreground shadow-card p-4 flex items-center gap-2">
+        <CheckCircle2 className="h-5 w-5 text-success" />
+        <p className="text-sm font-medium text-success">Everyone is caught up! 🎉</p>
       </div>
     );
   }
 
   const getMemberColor = (memberId: string) => {
     const member = (members || []).find((m) => m.id === memberId);
-    return member?.avatarColor || 'hsl(150 50% 50%)';
+    return member?.avatarColor || 'hsl(140 62% 27%)';
   };
 
   return (
-    <div className="rounded-lg border bg-card">
+    <div className="rounded-3xl bg-card text-card-foreground shadow-card">
       <div className="p-4 border-b">
         <h3 className="font-semibold flex items-center gap-2">
-          <AlertTriangle className="h-5 w-5 text-amber-500" />
+          <AlertTriangle className="h-5 w-5 text-destructive" />
           Overdue Chores
         </h3>
       </div>
@@ -83,7 +83,7 @@ export function OverdueAccordion({ householdId }: OverdueAccordionProps) {
                     {member.overdueCount} overdue
                   </Badge>
                 ) : (
-                  <Badge variant="secondary" className="ml-auto mr-2 bg-green-100 text-green-700">
+                  <Badge variant="secondary" className="ml-auto mr-2 bg-success-soft text-success-soft-foreground">
                     ✓ Caught up
                   </Badge>
                 )}
@@ -99,13 +99,13 @@ export function OverdueAccordion({ householdId }: OverdueAccordionProps) {
                   {(member.chores ?? []).map((chore) => (
                     <li
                       key={chore.choreId}
-                      className="flex items-center justify-between py-2 px-3 bg-red-50 rounded-md border border-red-100"
+                      className="flex items-center justify-between py-2 px-3 bg-destructive-soft text-destructive-soft-foreground rounded-2xl"
                     >
                       <div className="flex items-center gap-2">
-                        <AlertTriangle className="h-4 w-4 text-red-500" />
+                        <AlertTriangle className="h-4 w-4" />
                         <span className="font-medium">{chore.displayName}</span>
                       </div>
-                      <span className="text-sm text-red-600">
+                      <span className="text-sm">
                         from {chore.overduePeriod}
                       </span>
                     </li>
