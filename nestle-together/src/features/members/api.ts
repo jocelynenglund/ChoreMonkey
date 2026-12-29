@@ -5,12 +5,12 @@ export { generateInvite } from '../invites/api';
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://localhost:7422';
 
 const AVATAR_COLORS = [
-  'hsl(150 50% 50%)',
-  'hsl(15 80% 60%)',
-  'hsl(200 70% 55%)',
-  'hsl(45 90% 55%)',
-  'hsl(280 60% 60%)',
-  'hsl(340 70% 60%)',
+  'hsl(140 62% 27%)',
+  'hsl(9 78% 42%)',
+  'hsl(209 68% 36%)',
+  'hsl(37 100% 27%)',
+  'hsl(276 47% 43%)',
+  'hsl(333 55% 43%)',
 ];
 
 export async function fetchMembers(householdId: string): Promise<Member[]> {

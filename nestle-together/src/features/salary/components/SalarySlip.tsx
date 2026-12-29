@@ -1,4 +1,5 @@
 import type { OfficialSalarySlipResponse } from '../types';
+import { MonkeyMark } from '@/components/MonkeyMark';
 import './SalarySlip.css';
 
 interface SalarySlipProps {
@@ -27,6 +28,7 @@ export function SalarySlip({ slip, onClose, isPreview = false }: SalarySlipProps
             </div>
           )}
           <header className="slip-header">
+            <MonkeyMark className="slip-mark" />
             <h2>{isPreview ? 'Salary Slip (Preview)' : 'Salary Slip'}</h2>
             <div className="slip-period">
               {formatDate(slip.periodStart)} &mdash; {formatDate(slip.periodEnd)}
@@ -37,7 +39,7 @@ export function SalarySlip({ slip, onClose, isPreview = false }: SalarySlipProps
           <div className="slip-section">
             <h3>Deductions</h3>
             {slip.deductions.length > 0 ? (
-              <table className="slip-table">
+              <table className="slip-table slip-deductions">
                 <thead>
                   <tr>
                     <th>Chore</th>
@@ -65,7 +67,7 @@ export function SalarySlip({ slip, onClose, isPreview = false }: SalarySlipProps
           <div className="slip-section">
             <h3>Bonuses</h3>
             {slip.bonuses.length > 0 ? (
-              <table className="slip-table">
+              <table className="slip-table slip-bonuses">
                 <thead>
                   <tr>
                     <th>Chore</th>

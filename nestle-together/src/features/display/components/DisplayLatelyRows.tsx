@@ -5,7 +5,7 @@ interface DisplayLatelyRowsProps {
 }
 
 // Four shades: nothing, one, two, three or more.
-const SHADES = ['bg-muted', 'bg-green-200', 'bg-green-400', 'bg-green-600'];
+const SHADES = ['bg-muted', 'bg-success/30', 'bg-success/60', 'bg-success'];
 
 /** The last 40 days, one row per person: a square a day, shaded by how many chores they did, and a total. */
 export function DisplayLatelyRows({ lately }: DisplayLatelyRowsProps) {
