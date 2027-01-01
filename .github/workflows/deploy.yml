@@ -61,6 +61,15 @@ jobs:
       - name: Save the build book
         run: python3 -I scripts/save-gwt-export.py --app choremonkey "$RUNNER_TEMP/gwt"
 
+      # Off a self-hosted runner nothing is saved above: the book is left here, and fetched every night.
+      - name: Leave the build book to be fetched
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-book-choremonkey
+          path: ${{ runner.temp }}/gwt/gwt-export.json
+          retention-days: 7
+          if-no-files-found: warn
+
   build-and-deploy-frontend:
     runs-on: ubuntu-latest
     needs: build-and-deploy-api
